@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/home/home.css"],
+  "sourcesContent": ["/* src/app/pages/home/home.css */\n@keyframes overlayIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n.auth-modal-overlay {\n  animation: overlayIn 0.25s ease forwards;\n}\n\n.login-alert-toast {\n  transform: translateY(80px);\n  opacity: 0;\n  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);\n  pointer-events: none;\n}\n\n.login-alert-toast.show {\n  transform: translateY(0);\n  opacity: 1;\n  pointer-events: auto;\n}\n"],
+  "mappings": ";AACA,WAAW;AACT;AAAO,aAAS;AAAG;AACnB;AAAK,aAAS;AAAG;AACnB;AAEA,CAAC;AACC,aAAW,UAAU,MAAM,KAAK;AAClC;AAEA,CAAC;AACC,aAAW,WAAW;AACtB,WAAS;AACT,cAAY,IAAI,KAAK,aAAa,IAAI,EAAE,CAAC,EAAE,GAAG,EAAE;AAChD,kBAAgB;AAClB;AAEA,CAPC,iBAOiB,CAAC;AACjB,aAAW,WAAW;AACtB,WAAS;AACT,kBAAgB;AAClB;",
+  "names": []
+}

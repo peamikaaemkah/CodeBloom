@@ -1,0 +1,52 @@
+<app-background-blobs></app-background-blobs>
+
+<app-navbar
+  (navigate)="scrollToSection($event)"
+  (openAuth)="openAuth($event)"
+  (needLogin)="onNeedLogin()"
+  (loggedOut)="onLoggedOut()">
+</app-navbar>
+
+<app-hero
+  (navigate)="scrollToSection($event)"
+  (needLogin)="onNeedLogin()">
+</app-hero>
+
+<app-features></app-features>
+<app-about></app-about>
+<app-footer></app-footer>
+
+<!-- ═══ AUTH MODAL OVERLAY ═══ -->
+<div *ngIf="authMode"
+  class="auth-modal-overlay fixed inset-0 z-[100] flex items-center justify-center px-4 py-8 overflow-y-auto"
+  (click)="onBackdropClick($event)">
+
+  <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+
+  <div class="relative z-10 w-full max-w-md">
+    <app-login
+      *ngIf="authMode === 'login'"
+      (close)="closeAuth()"
+      (switchToRegister)="authMode = 'register'">
+    </app-login>
+
+    <app-register
+      *ngIf="authMode === 'register'"
+      (close)="closeAuth()"
+      (switchToLogin)="authMode = 'login'">
+    </app-register>
+  </div>
+</div>
+
+<!-- ═══ NEED LOGIN TOAST ═══ -->
+<div class="fixed bottom-6 right-6 z-[200] login-alert-toast" [class.show]="loginAlertVisible">
+  <div class="bg-white rounded-2xl px-6 py-4 flex items-center gap-3 shadow-2xl shadow-blue-500/15 border border-blue-100 min-w-[290px]">
+    <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-right-to-bracket text-blue-600"></i>
+    </div>
+    <div>
+      <p class="text-sm font-semibold text-slate-800">กรุณาเข้าสู่ระบบก่อน</p>
+      <p class="text-xs text-slate-400">กำลังเปิดหน้าเข้าสู่ระบบให้อัตโนมัติ...</p>
+    </div>
+  </div>
+</div>

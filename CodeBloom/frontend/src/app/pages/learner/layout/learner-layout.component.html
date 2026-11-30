@@ -1,0 +1,77 @@
+<div class="cb-learner-shell min-vh-100 d-flex flex-column">
+  <!-- CodeBloom Topbar -->
+  <header class="cb-topbar sticky-top bg-white border-bottom">
+    <div class="container-xl px-4 py-2 d-flex align-items-center justify-content-between" style="min-height:68px;">
+      <a routerLink="/app/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+        <div class="cb-logo-icon"><i class="fa-solid fa-code"></i></div>
+        <span class="fw-bold fs-5 text-dark">Code<span style="color:#5b4ce6;">Bloom</span></span>
+      </a>
+
+      <!-- Center Pill Navigation -->
+      <nav class="d-none d-md-flex align-items-center gap-2">
+        <a routerLink="/app/dashboard" routerLinkActive="active" class="cb-nav-pill">แดชบอร์ด</a>
+        <a routerLink="/app/pretest" routerLinkActive="active" class="cb-nav-pill fw-semibold" style="border: 1px solid #dcd7fe;">
+          <i class="fa-solid fa-clipboard-question me-1" style="color:#5b4ce6;"></i>แบบทดสอบก่อนเรียน
+        </a>
+        <a routerLink="/app/learning-path" routerLinkActive="active" class="cb-nav-pill">เส้นทางการเรียน</a>
+        <a routerLink="/app/question-bank" routerLinkActive="active" class="cb-nav-pill">คลังโจทย์</a>
+        <a routerLink="/app/lessons" routerLinkActive="active" class="cb-nav-pill">คลังเนื้อหา</a>
+      </nav>
+
+      <!-- Right User Dropdown -->
+      <div class="position-relative">
+        <button (click)="dropdownOpen = !dropdownOpen"
+                class="btn btn-light bg-white border-0 d-flex align-items-center gap-2 px-2 py-1 rounded-pill"
+                type="button">
+          <span class="cb-avatar">{{ getInitial() }}</span>
+          <span class="small fw-medium text-dark d-none d-sm-inline">{{ getDisplayName() }}</span>
+          <i class="fa-solid fa-chevron-down text-muted" style="font-size: 0.7rem;"></i>
+        </button>
+
+        <ul *ngIf="dropdownOpen"
+            class="dropdown-menu dropdown-menu-end show shadow-sm border-0 rounded-4 p-2 mt-2"
+            style="min-width: 240px; right: 0; left: auto; position: absolute;">
+          <li>
+            <a class="dropdown-item rounded-3 py-2 small" routerLink="/app/pretest" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-clipboard-check me-2" style="color:#5b4ce6;"></i>ทำแบบทดสอบ Pre-test
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item rounded-3 py-2 small" routerLink="/app/knowledge" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-brain me-2" style="color:#5b4ce6;"></i>ระดับความรู้รายหัวข้อ
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item rounded-3 py-2 small" routerLink="/app/profile" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-user me-2 text-secondary"></i>โปรไฟล์และทักษะ OOP
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item rounded-3 py-2 small" routerLink="/home" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-house me-2 text-secondary"></i>กลับหน้าหลัก
+            </a>
+          </li>
+          <li><hr class="dropdown-divider my-1"></li>
+          <li>
+            <button (click)="auth.logout()" class="dropdown-item rounded-3 py-2 small text-danger">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>ออกจากระบบ
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mobile Sub-navigation -->
+    <div class="d-flex d-md-none border-top px-3 py-2 gap-2 overflow-auto bg-white">
+      <a routerLink="/app/dashboard" routerLinkActive="active" class="cb-nav-pill text-nowrap">แดชบอร์ด</a>
+      <a routerLink="/app/pretest" routerLinkActive="active" class="cb-nav-pill text-nowrap fw-semibold">แบบทดสอบก่อนเรียน</a>
+      <a routerLink="/app/learning-path" routerLinkActive="active" class="cb-nav-pill text-nowrap">เส้นทางการเรียน</a>
+      <a routerLink="/app/question-bank" routerLinkActive="active" class="cb-nav-pill text-nowrap">คลังโจทย์</a>
+      <a routerLink="/app/lessons" routerLinkActive="active" class="cb-nav-pill text-nowrap">คลังเนื้อหา</a>
+    </div>
+  </header>
+
+  <main class="container-xl px-4 py-4 flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,251 @@
+<div *ngIf="loading()" class="text-center py-5">
+  <div class="spinner-border" style="color:#5b4ce6;" role="status"></div>
+  <p class="mt-2 text-muted small">กำลังโหลดข้อมูลการเรียนรู้...</p>
+</div>
+
+<div *ngIf="error()" class="alert alert-danger rounded-4">{{ error() }}</div>
+
+<div *ngIf="!loading() && data()">
+  <!-- Greeting Header -->
+  <div class="mb-4">
+    <h2 class="fw-bold mb-1 text-dark">สวัสดี, {{ getDisplayName() }}!</h2>
+    <p class="text-muted mb-0">
+      {{ data().hasData ? 'มาเรียนต่อจากที่ค้างไว้กันเถอะ' : 'เริ่มต้นด้วยการทำแบบทดสอบก่อนเรียน (Pre-test) เพื่อประเมินระดับความรู้ของคุณ' }}
+    </p>
+  </div>
+
+  <!-- Prominent Pre-test Hero Banner -->
+  <div class="pretest-hero-banner p-4 mb-4 rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-start align-items-md-center gap-3">
+      <div class="kpi-icon-circle icon-purple" style="width:52px;height:52px;border-radius:14px;background:#5b4ce6;color:#fff;font-size:1.3rem;">
+        <i class="fa-solid fa-clipboard-question"></i>
+      </div>
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="badge rounded-pill px-3 py-1" style="background:#5b4ce6; color:#fff; font-size:0.75rem;">
+            {{ data().scores?.pretest ? 'ประเมินผลพื้นฐานแล้ว' : 'ขั้นตอนที่ 1 (แนะนำให้ทำก่อนเรียน)' }}
+          </span>
+          <span *ngIf="data().scores?.pretest" class="pretest-pill pill-green">
+            คะแนน Pre-test ล่าสุด: {{ data().scores.pretest.score_percentage }}%
+          </span>
+          <span *ngIf="!data().scores?.pretest" class="pretest-pill pill-amber">
+            ยังไม่ได้ทำ Pre-test
+          </span>
+        </div>
+        <h5 class="fw-bold text-dark mb-1">แบบทดสอบก่อนเรียน (Pre-test) — ประเมินความรู้พื้นฐาน OOP</h5>
+        <p class="text-muted small mb-0">
+          หากบทใดได้คะแนนต่ำกว่า 80% ระบบจะแนะนำให้เริ่มเรียนบทนั้นตามลำดับ (ก่อนเรียน → อ่านเนื้อหา → แบบฝึกหัด → หลังเรียน)
+        </p>
+      </div>
+    </div>
+
+    <a routerLink="/app/pretest" class="btn cb-btn-primary px-4 py-3 fw-bold shadow-sm text-nowrap">
+      <i class="fa-solid fa-play me-2"></i>
+      {{ data().scores?.pretest ? 'ทำแบบทดสอบก่อนเรียนอีกครั้ง' : 'เริ่มทำแบบทดสอบก่อนเรียน (Pre-test)' }}
+    </a>
+  </div>
+
+  <!-- Row 1: 4 KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="cb-card p-4 h-100 d-flex flex-column justify-content-between">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-muted small mb-1">ความคืบหน้า</div>
+            <div class="fs-3 fw-bold text-dark">{{ data().summary.overallProgressPercent }}%</div>
+          </div>
+          <div class="kpi-icon-circle icon-purple"><i class="fa-solid fa-chart-simple"></i></div>
+        </div>
+        <div class="progress mt-3" style="height: 6px; background-color: #ebe9fe;">
+          <div class="progress-bar" style="background-color: #5b4ce6;" [style.width.%]="data().summary.overallProgressPercent"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="cb-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-muted small mb-1">บทเรียนที่ปลดล็อก</div>
+            <div class="fs-4 fw-bold text-dark">{{ data().summary.unlockedCount + data().summary.completedCount }} / {{ data().summary.totalLessons }}</div>
+            <div class="text-muted small mt-1">เรียนจบแล้ว {{ data().summary.completedCount }} บท</div>
+          </div>
+          <div class="kpi-icon-circle icon-amber"><i class="fa-solid fa-book-open"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="cb-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-muted small mb-1">คะแนน Pre-test ล่าสุด</div>
+            <div class="fs-3 fw-bold text-dark">
+              {{ data().scores?.pretest ? data().scores.pretest.score_percentage + '%' : '—' }}
+            </div>
+            <div class="text-muted small mt-1">
+              {{ data().scores?.pretest ? 'ตอบถูก ' + data().scores.pretest.correct_answers + '/' + data().scores.pretest.total_questions + ' ข้อ' : 'ยังไม่มีประวัติการทำ' }}
+            </div>
+          </div>
+          <div class="kpi-icon-circle icon-green"><i class="fa-regular fa-circle-check"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+      <div class="cb-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="text-muted small mb-1">หัวข้อที่ควรทบทวน</div>
+            <div class="fs-3 fw-bold text-dark">{{ data().reviewRecommendations?.length || 0 }}</div>
+            <div class="text-muted small mt-1">ผ่านเกณฑ์แล้ว {{ data().knowledge?.masteredTopics?.length || 0 }} หัวข้อ</div>
+          </div>
+          <div class="kpi-icon-circle icon-lavender"><i class="fa-solid fa-brain"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: 2-Column Layout -->
+  <div class="row g-4">
+    <!-- Left Column (8 cols) -->
+    <div class="col-lg-8 d-flex flex-column gap-4">
+      <!-- Continue Learning Card -->
+      <div class="cb-card p-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="step-badge">{{ data().hasData ? '1' : '!' }}</span>
+          <h5 class="fw-bold mb-0">เรียนต่อจากที่ค้าง</h5>
+        </div>
+        <p class="text-muted small mb-3 ms-4 ps-1">
+          {{ data().learningPath?.summary_note || 'เริ่มต้นทำแบบทดสอบหรือเข้าสู่บทเรียนแรก' }}
+        </p>
+
+        <div class="p-3 rounded-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
+             style="background:#f8f7ff; border:1px solid #dcd7fe;">
+          <div class="d-flex align-items-center gap-3">
+            <div class="kpi-icon-circle icon-purple"><i class="fa-solid fa-route"></i></div>
+            <div>
+              <div class="fw-semibold text-dark">
+                {{ data().hasData ? 'เข้าสู่เส้นทางการเรียนรู้ของคุณ' : 'ขั้นตอนที่ 1: ทำแบบทดสอบก่อนเรียน (Pre-test)' }}
+              </div>
+              <div class="text-muted small">
+                {{ data().hasData ? 'ดูบทเรียน แบบฝึกหัด และ Post-test ตามลำดับขั้น' : 'ประเมินระดับความรู้พื้นฐานก่อนเข้าสู่บทเรียน' }}
+              </div>
+            </div>
+          </div>
+          <a [routerLink]="data().hasData ? '/app/learning-path' : '/app/pretest'" class="btn cb-btn-primary btn-sm px-4 py-2 fw-semibold">
+            {{ data().hasData ? 'ไปที่เส้นทางการเรียน' : 'เริ่มทำ Pre-test' }} <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- All Lessons Card -->
+      <div class="cb-card p-4">
+        <h5 class="fw-bold mb-1">บทเรียนทั้งหมด</h5>
+        <p class="text-muted small mb-4">{{ lessons().length }} บทเรียนสำหรับ Java OOP (ปลดล็อกตามลำดับ)</p>
+
+        <div class="d-flex flex-column gap-3">
+          <div *ngFor="let lesson of lessons()"
+               class="p-3 rounded-4 border d-flex flex-wrap justify-content-between align-items-center gap-3"
+               [style.background]="lesson.status === 'LOCKED' ? '#f8f9fc' : (lesson.status === 'COMPLETED' ? '#ffffff' : '#f5f3ff')"
+               [style.border-color]="lesson.status === 'LOCKED' ? '#eceef4' : (lesson.status === 'COMPLETED' ? '#eceef4' : '#dcd7fe')">
+            <div class="d-flex align-items-center gap-3">
+              <div class="step-badge"
+                   [class.completed]="lesson.status === 'COMPLETED'"
+                   [class.locked]="lesson.status === 'LOCKED'"
+                   style="width:34px;height:34px;">
+                <i *ngIf="lesson.status === 'COMPLETED'" class="fa-solid fa-check"></i>
+                <i *ngIf="lesson.status === 'LOCKED'" class="fa-solid fa-lock"></i>
+                <span *ngIf="lesson.status !== 'COMPLETED' && lesson.status !== 'LOCKED'">{{ lesson.order_index }}</span>
+              </div>
+              <div>
+                <div class="fw-semibold" [class.text-muted]="lesson.status === 'LOCKED'" [class.text-dark]="lesson.status !== 'LOCKED'">
+                  {{ lesson.title }}
+                </div>
+                <div class="small text-muted">{{ lesson.description }}</div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <span class="pretest-pill"
+                    [ngClass]="lesson.status === 'COMPLETED' ? 'pill-green' : (lesson.status === 'LOCKED' ? 'pill-gray' : 'pill-purple')">
+                {{ lesson.status === 'COMPLETED' ? 'เรียนจบแล้ว' : (lesson.status === 'LOCKED' ? 'ล็อกอยู่' : 'ปลดล็อกแล้ว') }}
+              </span>
+              <a *ngIf="lesson.status !== 'LOCKED'" [routerLink]="['/app/lessons', lesson.id]"
+                 class="btn btn-sm fw-semibold text-dark text-decoration-none">
+                {{ lesson.status === 'COMPLETED' ? 'ทบทวน' : 'เรียนต่อ' }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (4 cols) -->
+    <div class="col-lg-4 d-flex flex-column gap-4">
+      <!-- Knowledge Level Card -->
+      <div class="cb-card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-1">
+          <h6 class="fw-bold mb-0">ระดับความรู้รายหัวข้อ</h6>
+          <a routerLink="/app/knowledge" class="btn btn-sm fw-semibold px-2.5 py-1" style="background:#f0eeff; color:#5b4ce6; border-radius:8px;">
+            รายละเอียด
+          </a>
+        </div>
+        <p class="text-muted small mb-3">ประเมินจากการทำแบบฝึกหัดและแบบทดสอบ</p>
+
+        <div *ngFor="let k of data().knowledge.all" class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="text-dark fw-medium">{{ k.tag_name }}</span>
+            <span *ngIf="k.knowledge_level !== null" class="fw-semibold"
+                  [style.color]="k.knowledge_level >= 80 ? '#22b07d' : '#f59e0b'">
+              {{ k.knowledge_level }}%
+            </span>
+            <span *ngIf="k.knowledge_level === null" class="text-muted">ยังไม่มีข้อมูล</span>
+          </div>
+          <div class="progress" style="height: 7px; background-color: #f1f3f9;">
+            <div class="progress-bar rounded-pill"
+                 [style.background-color]="k.knowledge_level === null ? '#cbd5e1' : (k.knowledge_level >= 80 ? '#22b07d' : '#f59e0b')"
+                 [style.width.%]="k.knowledge_level || 0">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Card -->
+      <div class="cb-card p-4">
+        <h6 class="fw-bold mb-1">การวิเคราะห์</h6>
+        <p class="text-muted small mb-3">จุดแข็งและจุดที่ต้องพัฒนา</p>
+
+        <div class="mb-3">
+          <div class="small fw-semibold mb-2" style="color:#22b07d;"><i class="fa-solid fa-arrow-up me-1"></i> จุดแข็ง (≥ 80%)</div>
+          <div *ngIf="!data().knowledge?.masteredTopics?.length" class="text-muted small fst-italic">ยังไม่มีหัวข้อที่ถึงเกณฑ์ 80%</div>
+          <div class="d-flex flex-wrap gap-2">
+            <span *ngFor="let s of data().knowledge?.masteredTopics" class="pretest-pill pill-green">
+              {{ s.tag_name }} ({{ s.knowledge_level }}%)
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <div class="small fw-semibold mb-2" style="color:#f59e0b;"><i class="fa-solid fa-arrow-down me-1"></i> ต้องพัฒนา (&lt; 80%)</div>
+          <div *ngIf="!data().knowledge?.weakTopics?.length" class="text-muted small fst-italic">ยังไม่มีหัวข้อที่ต่ำกว่าเกณฑ์</div>
+          <div class="d-flex flex-wrap gap-2">
+            <span *ngFor="let w of data().knowledge?.weakTopics" class="pretest-pill pill-amber">
+              {{ w.tag_name }} ({{ w.knowledge_level }}%)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links Card -->
+      <div class="cb-card p-4">
+        <h6 class="fw-bold mb-3">ลิงก์ด่วน</h6>
+        <div class="d-flex flex-column gap-2">
+          <a routerLink="/app/learning-path" class="quick-link-btn"><i class="fa-solid fa-route text-muted me-2"></i> เส้นทางการเรียน</a>
+          <a routerLink="/app/question-bank" class="quick-link-btn"><i class="fa-solid fa-code text-muted me-2"></i> คลังโจทย์</a>
+          <a routerLink="/app/lessons" class="quick-link-btn"><i class="fa-solid fa-book-open text-muted me-2"></i> คลังเนื้อหา</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+.kpi-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+.path-reason {
+  font-size: 0.75rem;
+}

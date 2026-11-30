@@ -1,0 +1,9 @@
+<div class="card border-0 shadow-sm p-4 profile-card">
+  <h4 class="fw-bold mb-3">ข้อมูลผู้ใช้งาน (Profile)</h4>
+  <div class="mb-2"><strong>ชื่อ-นามสกุล:</strong> {{ auth.currentUser()?.fullName || auth.currentUser()?.name }}</div>
+  <div class="mb-2"><strong>Username:</strong> {{ auth.currentUser()?.username }}</div>
+  <div class="mb-4"><strong>สิทธิ์การใช้งาน (Role):</strong> <span class="badge bg-primary">{{ auth.currentUser()?.role }}</span></div>
+  <div>
+    <button (click)="auth.logout()" class="btn btn-danger">ออกจากระบบ</button>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "sqltools.connections": [
+    {
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 5432,
+      "askForPassword": true,
+      "driver": "PostgreSQL",
+      "username": "postgres",
+      "database": "codebloom_db",
+      "name": "codebloom1"
+    }
+  ],
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.angular": true
+  }
+}

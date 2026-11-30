@@ -1,0 +1,25 @@
+.intro-card {
+  max-width: 760px;
+}
+.fit-badge {
+  width: fit-content;
+}
+.intro-list {
+  line-height: 1.8;
+}
+.question-title {
+  line-height: 1.6;
+}
+.ai-hint-text {
+  white-space: pre-line;
+}
+.nav-grid-btn {
+  width: 40px;
+  height: 40px;
+}
+.result-alert-box {
+  max-width: 650px;
+}
+.result-path-box {
+  max-width: 720px;
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/admin/layout/admin-layout.component.css"],
+  "sourcesContent": [".admin-sidebar {\n  width: 260px;\n  min-height: 100vh;\n  flex-shrink: 0;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,SAAO;AACP,cAAY;AACZ,eAAa;AACf;",
+  "names": []
+}

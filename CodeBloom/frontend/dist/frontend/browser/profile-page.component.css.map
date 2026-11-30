@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/profile/profile-page.component.css"],
+  "sourcesContent": [".profile-card {\n  max-width: 600px;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,aAAW;AACb;",
+  "names": []
+}

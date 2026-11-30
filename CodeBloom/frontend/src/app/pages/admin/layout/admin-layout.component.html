@@ -1,0 +1,26 @@
+<div class="d-flex min-vh-100 bg-light">
+  <aside class="admin-sidebar bg-dark text-white d-flex flex-column p-3">
+    <a routerLink="/admin" class="d-flex align-items-center gap-2 text-white text-decoration-none mb-4 px-2 pt-2">
+      <div class="bg-warning text-dark rounded-3 p-2"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="fs-5 fw-bold">OOP<span class="text-warning">Admin</span></span>
+    </a>
+
+    <ul class="nav nav-pills flex-column mb-auto gap-1">
+      <li><a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-gauge me-2"></i>ภาพรวมระบบ</a></li>
+      <li><a routerLink="/admin/lessons" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-book me-2"></i>จัดการบทเรียน (UC-21)</a></li>
+      <li><a routerLink="/admin/tags" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-tags me-2"></i>จัดการ Knowledge Tags</a></li>
+      <li><a routerLink="/admin/questions" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-circle-question me-2"></i>จัดการคำถาม/คลังข้อสอบ (UC-20)</a></li>
+    </ul>
+
+    <hr class="border-secondary">
+    <button (click)="auth.logout()" class="btn btn-outline-danger btn-sm w-100">ออกจากระบบ</button>
+  </aside>
+
+  <div class="flex-grow-1">
+    <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+      <h5 class="mb-0 fw-bold">ระบบจัดการเนื้อหาและคลังข้อสอบ (Admin / Teacher)</h5>
+      <span class="badge bg-warning text-dark">{{ auth.currentUser()?.name }}</span>
+    </header>
+    <main class="p-4"><router-outlet></router-outlet></main>
+  </div>
+</div>

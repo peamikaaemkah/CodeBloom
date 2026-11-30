@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">จัดการคำถามและคลังข้อสอบ (UC-20)</h4>
+  <button (click)="openNewForm()" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i> เพิ่มคำถามใหม่</button>
+</div>
+
+<div *ngIf="message()" class="alert alert-info py-2 small">{{ message() }}</div>
+
+<!-- Question Form -->
+<div *ngIf="showForm" class="card border-0 shadow-sm mb-4">
+  <div class="card-header bg-white fw-bold">{{ editingId ? 'แก้ไขคำถาม' : 'เพิ่มคำถามใหม่' }}</div>
+  <div class="card-body">
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <label class="form-label small fw-bold">บทเรียน</label>
+        <select [(ngModel)]="form.lesson_id" class="form-select">
+          <option *ngFor="let l of lessons()" [ngValue]="l.id">{{ l.title }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-bold">Knowledge Tag</label>
+        <select [(ngModel)]="form.tagId" class="form-select">
+          <option *ngFor="let t of tags()" [ngValue]="t.id">{{ t.tag_name }}</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small fw-bold">ความยาก</label>
+        <select [(ngModel)]="form.difficulty" class="form-select">
+          <option value="EASY">EASY</option>
+          <option value="MEDIUM">MEDIUM</option>
+          <option value="HARD">HARD</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-bold">ขอบเขตข้อสอบ</label>
+        <select [(ngModel)]="form.quiz_scope" class="form-select">
+          <option value="ALL">ทุกประเภท (ALL)</option>
+          <option value="PRETEST">PRETEST</option>
+          <option value="EXERCISE">EXERCISE</option>
+          <option value="POSTTEST">POSTTEST</option>
+          <option value="QUESTION_BANK">QUESTION_BANK</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-bold">โจทย์คำถาม</label>
+        <textarea [(ngModel)]="form.question_text" rows="2" class="form-control"></textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-bold">Code Snippet (ถ้ามี)</label>
+        <textarea [(ngModel)]="form.code_snippet" rows="2" class="form-control font-monospace"></textarea>
+      </div>
+    </div>
+
+    <label class="form-label small fw-bold">ตัวเลือกคำตอบ (คลิกเลือกข้อที่เป็นเฉลยที่ถูกต้อง)</label>
+    <div *ngFor="let opt of form.options" class="input-group input-group-sm mb-2">
+      <span class="input-group-text fw-bold">{{ opt.option_key }}</span>
+      <input type="text" [(ngModel)]="opt.option_text" class="form-control" placeholder="ข้อความตัวเลือก">
+      <div class="input-group-text">
+        <input type="radio" name="correctOpt" [checked]="opt.is_correct" (change)="setCorrect(opt.option_key)" class="form-check-input mt-0 me-1">
+        <span class="small">เฉลย</span>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <label class="form-label small fw-bold">คำอธิบายเฉลย (Explanation)</label>
+      <textarea [(ngModel)]="form.explanation" rows="2" class="form-control"></textarea>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button (click)="saveQuestion()" class="btn btn-success btn-sm px-4">บันทึกคำถาม</button>
+      <button (click)="showForm = false" class="btn btn-secondary btn-sm">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="card border-0 shadow-sm p-3 mb-3">
+  <div class="row g-2">
+    <div class="col-md-5"><input type="text" [(ngModel)]="search" (keyup.enter)="loadQuestions()" class="form-control form-control-sm" placeholder="ค้นหาคำถาม..."></div>
+    <div class="col-md-3">
+      <select [(ngModel)]="filterLessonId" (change)="loadQuestions()" class="form-select form-select-sm">
+        <option [ngValue]="undefined">ทุกบทเรียน</option>
+        <option *ngFor="let l of lessons()" [ngValue]="l.id">{{ l.title }}</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <select [(ngModel)]="filterDifficulty" (change)="loadQuestions()" class="form-select form-select-sm">
+        <option value="">ทุกระดับ</option>
+        <option value="EASY">EASY</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="HARD">HARD</option>
+      </select>
+    </div>
+    <div class="col-md-2"><button (click)="loadQuestions()" class="btn btn-primary btn-sm w-100">กรองข้อมูล</button></div>
+  </div>
+</div>
+
+<!-- Questions Table -->
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>โจทย์คำถาม</th><th>บทเรียน</th><th>Tag</th><th>ความยาก</th><th>จัดการ</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let q of questions()">
+          <td class="small question-cell">{{ q.question_text }}</td>
+          <td class="small">{{ q.lesson?.title }}</td>
+          <td><span *ngFor="let t of q.tag_relations" class="badge bg-light text-dark border">{{ t.knowledge_tag.tag_name }}</span></td>
+          <td><span class="badge bg-secondary">{{ q.difficulty }}</span></td>
+          <td>
+            <button (click)="editQuestion(q)" class="btn btn-outline-primary btn-sm me-1">แก้ไข</button>
+            <button (click)="deleteQuestion(q.id)" class="btn btn-outline-danger btn-sm">ลบ</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

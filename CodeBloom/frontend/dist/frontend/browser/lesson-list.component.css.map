@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/lessons/lesson-list/lesson-list.component.css"],
+  "sourcesContent": [".lesson-card {\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n.lesson-card:not(.lesson-locked):hover {\n  transform: translateY(-3px);\n}\n.lesson-locked {\n  opacity: 0.72;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,cAAY,UAAU,KAAK,IAAI,EAAE,WAAW,KAAK;AACnD;AACA,CAHC,WAGW,KAAK,CAAC,cAAc;AAC9B,aAAW,WAAW;AACxB;AACA,CAHkB;AAIhB,WAAS;AACX;",
+  "names": []
+}

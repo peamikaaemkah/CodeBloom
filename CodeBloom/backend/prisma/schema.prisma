@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int                @id @default(autoincrement())
+  username  String             @unique
+  password  String
+  fullName  String
+  role      String             @default("STUDENT") // "STUDENT" หรือ "ADMIN"
+  progress  LearningProgress[]
+  createdAt DateTime           @default(now())
+}
+
+model Module {
+  id          Int                @id @default(autoincrement())
+  chapterNo   Int                @unique
+  title       String
+  bloomLevel  String
+  concepts    Concept[]
+  progress    LearningProgress[]
+}
+
+model Concept {
+  id                  Int                  @id @default(autoincrement())
+  moduleId            Int
+  module              Module               @relation(fields: [moduleId], references: [id])
+  code                String               @unique
+  name                String
+  questions           Question[]
+  correctiveMaterials CorrectiveMaterial[]
+}
+
+model Question {
+  id            Int     @id @default(autoincrement())
+  conceptId     Int
+  concept       Concept @relation(fields: [conceptId], references: [id])
+  difficulty    Int     // 1 = ง่าย, 2 = ปานกลาง, 3 = ยาก
+  questionText  String
+  choices       Json    // เก็บ Array ตัวเลือกคำตอบใน PostgreSQL
+  correctAnswer String
+  explanation   String
+}
+
+model CorrectiveMaterial {
+  id          Int     @id @default(autoincrement())
+  conceptId   Int
+  concept     Concept @relation(fields: [conceptId], references: [id])
+  level       String  // "BASIC" หรือ "INTENSIVE"
+  title       String
+  contentBody String
+  codeExample String?
+}
+
+model LearningProgress {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id])
+  moduleId     Int
+  module       Module   @relation(fields: [moduleId], references: [id])
+  activityAvg  Float    @default(0) // คะแนนระหว่างเรียน (E1)
+  postScore    Float    @default(0) // คะแนนหลังเรียน (E2 / Mastery >= 80%)
+  isMastered   Boolean  @default(false)
+  attemptCount Int      @default(0)
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, moduleId])
+}

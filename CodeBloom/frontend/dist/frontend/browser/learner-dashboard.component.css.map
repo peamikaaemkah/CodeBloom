@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/dashboard/learner-dashboard.component.css"],
+  "sourcesContent": [".kpi-card {\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n.kpi-card:hover {\n  transform: translateY(-2px);\n}\n.path-reason {\n  font-size: 0.75rem;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,cAAY,UAAU,KAAK,IAAI,EAAE,WAAW,KAAK;AACnD;AACA,CAHC,QAGQ;AACP,aAAW,WAAW;AACxB;AACA,CAAC;AACC,aAAW;AACb;",
+  "names": []
+}

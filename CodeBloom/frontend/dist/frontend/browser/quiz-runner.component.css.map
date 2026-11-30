@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/quiz/quiz-runner.component.css"],
+  "sourcesContent": [".intro-card {\n  max-width: 760px;\n}\n.fit-badge {\n  width: fit-content;\n}\n.intro-list {\n  line-height: 1.8;\n}\n.question-title {\n  line-height: 1.6;\n}\n.ai-hint-text {\n  white-space: pre-line;\n}\n.nav-grid-btn {\n  width: 40px;\n  height: 40px;\n}\n.result-alert-box {\n  max-width: 650px;\n}\n.result-path-box {\n  max-width: 720px;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,aAAW;AACb;AACA,CAAC;AACC,SAAO;AACT;AACA,CAAC;AACC,eAAa;AACf;AACA,CAAC;AACC,eAAa;AACf;AACA,CAAC;AACC,eAAa;AACf;AACA,CAAC;AACC,SAAO;AACP,UAAQ;AACV;AACA,CAAC;AACC,aAAW;AACb;AACA,CAAC;AACC,aAAW;AACb;",
+  "names": []
+}

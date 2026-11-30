@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/layout/learner-layout.component.css"],
+  "sourcesContent": [".sidebar-nav {\n  width: 260px;\n  min-height: 100vh;\n  flex-shrink: 0;\n}\n\n.nav-pills .nav-link {\n  border-radius: 0.5rem;\n  font-size: 0.925rem;\n  transition: background-color 0.2s ease;\n}\n\n.nav-pills .nav-link:hover:not(.active) {\n  background-color: rgba(255, 255, 255, 0.08);\n}\n\n@media (max-width: 768px) {\n  .sidebar-nav {\n    width: 100%;\n    min-height: auto;\n  }\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,SAAO;AACP,cAAY;AACZ,eAAa;AACf;AAEA,CAAC,UAAU,CAAC;AACV,iBAAe;AACf,aAAW;AACX,cAAY,iBAAiB,KAAK;AACpC;AAEA,CANC,UAMU,CANC,QAMQ,MAAM,KAAK,CAAC;AAC9B,oBAAkB,KAAK,GAAG,EAAE,GAAG,EAAE,GAAG,EAAE;AACxC;AAEA,QAAO,WAAY;AACjB,GAjBD;AAkBG,WAAO;AACP,gBAAY;AACd;AACF;",
+  "names": []
+}

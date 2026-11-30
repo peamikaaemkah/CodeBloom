@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/home/components/background-blobs/background-blobs.css"],
+  "sourcesContent": ["/* src/app/pages/home/components/background-blobs/background-blobs.css */\n.blob {\n  position: absolute;\n  filter: blur(80px);\n  z-index: -1;\n  opacity: 0.6;\n  animation: moveBlob 25s infinite alternate;\n  border-radius: 50%;\n}\n\n.blob-1 {\n  top: -100px;\n  left: -100px;\n  width: 500px;\n  height: 500px;\n  background: #3b82f6;\n  animation-duration: 25s;\n}\n\n.blob-2 {\n  bottom: -100px;\n  right: -100px;\n  width: 400px;\n  height: 400px;\n  background: #facc15;\n  animation-duration: 20s;\n  animation-direction: alternate-reverse;\n}\n\n.blob-3 {\n  top: 40%;\n  left: 40%;\n  width: 300px;\n  height: 300px;\n  background: #ffffff;\n  animation-duration: 18s;\n}\n\n@keyframes moveBlob {\n  0% { transform: translate(0, 0) scale(1); }\n  100% { transform: translate(50px, 50px) scale(1.1); }\n}\n"],
+  "mappings": ";AACA,CAAC;AACC,YAAU;AACV,UAAQ,KAAK;AACb,WAAS;AACT,WAAS;AACT,aAAW,SAAS,IAAI,SAAS;AACjC,iBAAe;AACjB;AAEA,CAAC;AACC,OAAK;AACL,QAAM;AACN,SAAO;AACP,UAAQ;AACR,cAAY;AACZ,sBAAoB;AACtB;AAEA,CAAC;AACC,UAAQ;AACR,SAAO;AACP,SAAO;AACP,UAAQ;AACR,cAAY;AACZ,sBAAoB;AACpB,uBAAqB;AACvB;AAEA,CAAC;AACC,OAAK;AACL,QAAM;AACN,SAAO;AACP,UAAQ;AACR,cAAY;AACZ,sBAAoB;AACtB;AAEA,WAhCa;AAiCX;AAAK,eAAW,UAAU,CAAC,EAAE,GAAG,MAAM;AAAI;AAC1C;AAAO,eAAW,UAAU,IAAI,EAAE,MAAM,MAAM;AAAM;AACtD;",
+  "names": []
+}

@@ -1,0 +1,80 @@
+<div>
+  <div class="mb-4">
+    <h3 class="fw-bold mb-1">คลังเนื้อหา</h3>
+    <p class="text-muted small mb-0">อ่านทบทวนเนื้อหา Java OOP ทั้งหมดแบ่งตามบทเรียน</p>
+  </div>
+
+  <!-- Search & Chapter Filter Pills -->
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <div class="flex-grow-1" style="min-width: 240px;">
+      <input type="text"
+             [ngModel]="searchQuery()"
+             (ngModelChange)="searchQuery.set($event)"
+             class="form-control bg-white border rounded-3"
+             placeholder="ค้นหาเนื้อหา...">
+    </div>
+    <div class="d-flex flex-wrap gap-1">
+      <button (click)="selectedChapter.set('ALL')"
+              class="cb-nav-pill border"
+              [class.active]="selectedChapter() === 'ALL'"
+              [class.bg-white]="selectedChapter() !== 'ALL'">
+        ทั้งหมด
+      </button>
+      <button *ngFor="let l of lessons()"
+              (click)="selectedChapter.set(l.order_index)"
+              class="cb-nav-pill border"
+              [class.active]="selectedChapter() === l.order_index"
+              [class.bg-white]="selectedChapter() !== l.order_index">
+        บทที่ {{ l.order_index }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-5">
+    <div class="spinner-border" style="color:#5b4ce6;"></div>
+  </div>
+
+  <!-- Grouped by Chapter -->
+  <div class="d-flex flex-column gap-4" *ngIf="!loading()">
+    <div *ngFor="let lesson of filteredLessons()">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="step-badge"
+              [class.locked]="lesson.status === 'LOCKED'"
+              [class.completed]="lesson.status === 'COMPLETED'">
+          {{ lesson.order_index }}
+        </span>
+        <div>
+          <div class="fw-bold text-dark">{{ lesson.title }}</div>
+          <div class="text-muted" style="font-size:0.75rem;">{{ lesson.subtitle }}</div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div *ngFor="let sub of lesson.filteredSubs" class="col-md-4">
+          <div class="cb-card p-4 h-100 d-flex flex-column" [class.opacity-75]="lesson.status === 'LOCKED'">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="pretest-pill pill-purple" style="font-size:0.7rem;">{{ sub.type }}</span>
+                <span class="text-muted" style="font-size:0.72rem;">{{ sub.duration }}</span>
+              </div>
+              <span *ngIf="sub.completed" class="pretest-pill pill-green" style="font-size:0.68rem;">อ่านแล้ว</span>
+            </div>
+            <h6 class="fw-bold text-dark mb-1">{{ sub.title }}</h6>
+            <p class="text-muted small flex-grow-1 mb-3">{{ sub.summary }}</p>
+            <div>
+              <a *ngIf="lesson.status !== 'LOCKED'"
+                 [routerLink]="['/app/lessons', lesson.id]"
+                 class="text-decoration-none small fw-semibold"
+                 style="color:#5b4ce6;">
+                อ่านต่อ <i class="fa-solid fa-chevron-right ms-1" style="font-size:0.7rem;"></i>
+              </a>
+              <span *ngIf="lesson.status === 'LOCKED'" class="text-muted small">
+                <i class="fa-solid fa-lock me-1"></i>ล็อกอยู่
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

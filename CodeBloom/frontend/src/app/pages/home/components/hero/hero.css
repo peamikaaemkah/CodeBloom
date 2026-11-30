@@ -1,0 +1,52 @@
+/* src/app/pages/home/components/hero/hero.css */
+.float-anim {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-anim-delay {
+  animation: float 6s ease-in-out 1s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.progress-bar-anim {
+  animation: fillBar 1.2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.hero-visual-container {
+  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+@media (max-w: 768px) {
+  .hero-visual-container {
+    transform: scale(0.85);
+    transform-origin: center top;
+    margin-bottom: -60px;
+  }
+}
+
+@media (max-w: 576px) {
+  .hero-visual-container {
+    transform: scale(0.7);
+    transform-origin: center top;
+    margin-bottom: -140px;
+  }
+}
+
+@media (max-w: 420px) {
+  .hero-visual-container {
+    transform: scale(0.55);
+    transform-origin: center top;
+    margin-bottom: -190px;
+  }
+}

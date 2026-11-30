@@ -1,0 +1,33 @@
+<h4 class="fw-bold mb-4">จัดการหัวข้อและป้ายกำกับความรู้ (Knowledge Tags)</h4>
+
+<div *ngIf="message()" class="alert alert-info py-2 small">{{ message() }}</div>
+
+<div class="card border-0 shadow-sm p-3 mb-4">
+  <div class="row g-2">
+    <div class="col-md-4">
+      <input type="text" [(ngModel)]="tagName" class="form-control" placeholder="ชื่อ Knowledge Tag (เช่น Polymorphism)">
+    </div>
+    <div class="col-md-6">
+      <input type="text" [(ngModel)]="description" class="form-control" placeholder="คำอธิบายหัวข้อ">
+    </div>
+    <div class="col-md-2">
+      <button (click)="createTag()" class="btn btn-primary w-100">เพิ่ม Tag</button>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <table class="table align-middle mb-0">
+    <thead class="table-light">
+      <tr><th>ID</th><th>ชื่อ Tag</th><th>คำอธิบาย</th><th>จัดการ</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tags()">
+        <td>{{ t.id }}</td>
+        <td class="fw-bold">{{ t.tag_name }}</td>
+        <td class="small text-muted">{{ t.description || '-' }}</td>
+        <td><button (click)="deleteTag(t.id)" class="btn btn-outline-danger btn-sm">ลบ</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

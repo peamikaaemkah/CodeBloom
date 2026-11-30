@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/admin/questions/admin-questions.component.css"],
+  "sourcesContent": [".question-cell {\n  max-width: 420px;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,aAAW;AACb;",
+  "names": []
+}

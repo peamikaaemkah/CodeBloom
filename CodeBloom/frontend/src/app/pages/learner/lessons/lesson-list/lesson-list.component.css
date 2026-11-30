@@ -1,0 +1,9 @@
+.lesson-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lesson-card:not(.lesson-locked):hover {
+  transform: translateY(-3px);
+}
+.lesson-locked {
+  opacity: 0.72;
+}

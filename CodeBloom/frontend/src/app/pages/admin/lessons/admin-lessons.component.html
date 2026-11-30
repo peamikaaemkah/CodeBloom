@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">จัดการบทเรียนและเนื้อหา (UC-21)</h4>
+  <button (click)="openNewForm()" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus me-1"></i> เพิ่มบทเรียนใหม่</button>
+</div>
+
+<div *ngIf="message()" class="alert alert-info py-2 small">{{ message() }}</div>
+
+<!-- Form -->
+<div *ngIf="showForm" class="card border-0 shadow-sm mb-4">
+  <div class="card-header bg-white fw-bold">{{ editingId ? 'แก้ไขบทเรียน' : 'สร้างบทเรียนใหม่' }}</div>
+  <div class="card-body">
+    <div class="row g-3 mb-3">
+      <div class="col-md-2">
+        <label class="form-label small fw-bold">ลำดับบท</label>
+        <input type="number" [(ngModel)]="form.order_index" class="form-control">
+      </div>
+      <div class="col-md-7">
+        <label class="form-label small fw-bold">ชื่อบทเรียน</label>
+        <input type="text" [(ngModel)]="form.title" class="form-control">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-bold">สถานะเผยแพร่</label>
+        <select [(ngModel)]="form.is_published" class="form-select">
+          <option [ngValue]="true">เผยแพร่ (Published)</option>
+          <option [ngValue]="false">ฉบับร่าง (Draft)</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-bold">คำอธิบายบทเรียน</label>
+        <textarea [(ngModel)]="form.description" rows="2" class="form-control"></textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-bold">เลือก Knowledge Tags ที่เกี่ยวข้อง</label>
+        <div class="d-flex flex-wrap gap-2">
+          <label *ngFor="let t of allTags()" class="border rounded px-2 py-1 small bg-light cursor-pointer">
+            <input type="checkbox" [checked]="form.tagIds.includes(t.id)" (change)="toggleTag(t.id)" class="me-1">
+            {{ t.tag_name }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="fw-bold small">เนื้อหาย่อยในบทเรียน</span>
+      <button (click)="addContentBlock()" type="button" class="btn btn-outline-secondary btn-sm">+ เพิ่มหัวข้อเนื้อหา</button>
+    </div>
+
+    <div *ngFor="let c of form.contents; let i = index" class="border rounded p-3 mb-2 bg-light">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="small fw-bold">ส่วนที่ {{ i + 1 }}</span>
+        <button (click)="form.contents.splice(i, 1)" type="button" class="btn btn-sm text-danger">ลบส่วนนี้</button>
+      </div>
+      <input type="text" [(ngModel)]="c.title" placeholder="หัวข้อย่อย" class="form-control form-control-sm mb-2">
+      <textarea [(ngModel)]="c.body" rows="2" placeholder="เนื้อหาคำอธิบาย" class="form-control form-control-sm mb-2"></textarea>
+      <textarea [(ngModel)]="c.code_snippet" rows="3" placeholder="Code Snippet (ถ้ามี)" class="form-control form-control-sm font-monospace"></textarea>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <button (click)="saveLesson()" class="btn btn-success btn-sm px-4">บันทึกข้อมูล</button>
+      <button (click)="showForm = false" class="btn btn-secondary btn-sm">ยกเลิก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>ลำดับ</th>
+          <th>ชื่อบทเรียน</th>
+          <th>Knowledge Tags</th>
+          <th>จำนวนข้อสอบ</th>
+          <th>สถานะ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of lessons()">
+          <td>{{ l.order_index }}</td>
+          <td>
+            <div class="fw-bold">{{ l.title }}</div>
+            <div class="small text-muted">{{ l.description }}</div>
+          </td>
+          <td>
+            <span *ngFor="let t of l.topics" class="badge bg-light text-dark border me-1">{{ t.knowledge_tag.tag_name }}</span>
+          </td>
+          <td>{{ l._count?.questions || 0 }} ข้อ</td>
+          <td>
+            <span class="badge" [ngClass]="l.is_published ? 'bg-success' : 'bg-secondary'">
+              {{ l.is_published ? 'Published' : 'Draft' }}
+            </span>
+          </td>
+          <td>
+            <button (click)="editLesson(l)" class="btn btn-outline-primary btn-sm me-1">แก้ไข</button>
+            <button (click)="deleteLesson(l.id)" class="btn btn-outline-danger btn-sm">ลบ</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

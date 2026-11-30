@@ -1,0 +1,5 @@
+.admin-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  flex-shrink: 0;
+}

@@ -1,0 +1,30 @@
+<h4 class="fw-bold mb-4">แดชบอร์ดผู้ดูแลระบบ / ผู้สอน</h4>
+<div class="row g-3" *ngIf="stats()">
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">บทเรียนทั้งหมด</div>
+      <div class="fs-2 fw-bold text-primary">{{ stats().lessons }}</div>
+      <a routerLink="/admin/lessons" class="small">จัดการบทเรียน</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">คำถามในคลังทั้งหมด</div>
+      <div class="fs-2 fw-bold text-success">{{ stats().questions }}</div>
+      <a routerLink="/admin/questions" class="small">จัดการคำถาม</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">Knowledge Tags</div>
+      <div class="fs-2 fw-bold text-info">{{ stats().tags }}</div>
+      <a routerLink="/admin/tags" class="small">จัดการป้ายกำกับ</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card border-0 shadow-sm p-3">
+      <div class="text-muted small">ผู้เรียน / ครั้งที่ตอบจริง</div>
+      <div class="fs-2 fw-bold text-dark">{{ stats().learners }} / {{ stats().totalAttempts }}</div>
+    </div>
+  </div>
+</div>
