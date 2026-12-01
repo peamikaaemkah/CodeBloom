@@ -1,5 +1,17 @@
-.admin-sidebar {
-  width: 260px;
-  min-height: 100vh;
-  flex-shrink: 0;
+.cb-topbar {
+  min-height: 68px;
+  border-color: #eceef4 !important;
+  z-index: 1030;
+}
+
+.cb-logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: #5b4ce6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
 }

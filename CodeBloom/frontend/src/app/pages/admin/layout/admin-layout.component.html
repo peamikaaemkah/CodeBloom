@@ -1,26 +1,24 @@
-<div class="d-flex min-vh-100 bg-light">
-  <aside class="admin-sidebar bg-dark text-white d-flex flex-column p-3">
-    <a routerLink="/admin" class="d-flex align-items-center gap-2 text-white text-decoration-none mb-4 px-2 pt-2">
-      <div class="bg-warning text-dark rounded-3 p-2"><i class="fa-solid fa-shield-halved"></i></div>
-      <span class="fs-5 fw-bold">OOP<span class="text-warning">Admin</span></span>
-    </a>
+<div class="min-vh-100 d-flex flex-column" style="background-color:#f8f9fc;">
+  <header class="cb-topbar sticky-top bg-white border-bottom">
+    <div class="container-xl px-4 py-2 d-flex align-items-center justify-content-between" style="min-height:68px;">
+      <div class="d-flex align-items-center gap-2">
+        <div class="cb-logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <span class="fw-bold fs-5 text-dark">CodeBloom</span>
+        <span class="badge rounded-pill px-2.5 py-1" style="background:#fef6e6; color:#d97706; font-size:0.72rem;">Admin</span>
+      </div>
 
-    <ul class="nav nav-pills flex-column mb-auto gap-1">
-      <li><a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-gauge me-2"></i>ภาพรวมระบบ</a></li>
-      <li><a routerLink="/admin/lessons" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-book me-2"></i>จัดการบทเรียน (UC-21)</a></li>
-      <li><a routerLink="/admin/tags" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-tags me-2"></i>จัดการ Knowledge Tags</a></li>
-      <li><a routerLink="/admin/questions" routerLinkActive="active" class="nav-link text-white"><i class="fa-solid fa-circle-question me-2"></i>จัดการคำถาม/คลังข้อสอบ (UC-20)</a></li>
-    </ul>
+      <div class="d-flex align-items-center gap-3">
+        <span class="small fw-medium text-muted d-none sm:inline">
+          {{ auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username }}
+        </span>
+        <button (click)="auth.logout()" class="btn btn-outline-danger btn-sm rounded-3 px-3" title="ออกจากระบบ">
+          <i class="fa-solid fa-right-from-bracket me-1"></i> ออกจากระบบ
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <hr class="border-secondary">
-    <button (click)="auth.logout()" class="btn btn-outline-danger btn-sm w-100">ออกจากระบบ</button>
-  </aside>
-
-  <div class="flex-grow-1">
-    <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
-      <h5 class="mb-0 fw-bold">ระบบจัดการเนื้อหาและคลังข้อสอบ (Admin / Teacher)</h5>
-      <span class="badge bg-warning text-dark">{{ auth.currentUser()?.name }}</span>
-    </header>
-    <main class="p-4"><router-outlet></router-outlet></main>
-  </div>
+  <main class="container-xl px-4 py-4 flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
 </div>

@@ -1,7 +1,8 @@
 import { Component, ViewEncapsulation, Output, EventEmitter, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -15,7 +16,8 @@ export class Login {
   @Output() close = new EventEmitter<void>();
   @Output() switchToRegister = new EventEmitter<void>();
 
-  private http = inject(HttpClient);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   username = '';
   password = '';
@@ -38,19 +40,16 @@ export class Login {
 
     this.loading = true;
 
-    this.http.post<any>('http://localhost:3000/api/auth/login', {
-      username: this.username.trim(),
-      password: this.password
-    }).subscribe({
+    this.authService.login(this.username.trim(), this.password, this.rememberMe).subscribe({
       next: (res) => {
         this.loading = false;
-        const storage = this.rememberMe ? localStorage : sessionStorage;
-        storage.setItem('token', res.token);
-        storage.setItem('user', JSON.stringify(res.user));
 
         this.showToast('success', 'Welcome back! 🎉', 'เข้าสู่ระบบสำเร็จ');
         setTimeout(() => {
           this.close.emit();
+          if (res.user?.role === 'ADMIN') {
+            this.router.navigate(['/admin']);
+          }
         }, 1000);
       },
       error: (err) => {

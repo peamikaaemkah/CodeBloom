@@ -10,6 +10,11 @@ import { LessonDetailComponent } from './pages/learner/lessons/lesson-detail/les
 import { QuestionBankComponent } from './pages/learner/question-bank/question-bank.component';
 import { KnowledgePageComponent } from './pages/learner/knowledge/knowledge-page.component';
 import { ProfilePageComponent } from './pages/learner/profile/profile-page.component';
+import { AdminLayoutComponent } from './pages/admin/layout/admin-layout.component';
+import { AdminDashboardComponent } from './pages/admin/dashboard/admin-dashboard.component';
+import { AdminLessonsComponent } from './pages/admin/lessons/admin-lessons.component';
+import { AdminTagsComponent } from './pages/admin/tags/admin-tags.component';
+import { AdminQuestionsComponent } from './pages/admin/questions/admin-questions.component';
 
 export const routes: Routes = [
   {
@@ -38,6 +43,19 @@ export const routes: Routes = [
       { path: 'question-bank', component: QuestionBankComponent },
       { path: 'knowledge', component: KnowledgePageComponent },
       { path: 'profile', component: ProfilePageComponent },
+    ]
+  },
+  {
+    path: 'admin',
+    component: AdminLayoutComponent,
+    canActivate: [authGuard],
+    data: { role: 'ADMIN' },
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: AdminDashboardComponent },
+      { path: 'lessons', component: AdminLessonsComponent },
+      { path: 'tags', component: AdminTagsComponent },
+      { path: 'questions', component: AdminQuestionsComponent },
     ]
   },
   {

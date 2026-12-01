@@ -1,30 +1,295 @@
-<h4 class="fw-bold mb-4">แดชบอร์ดผู้ดูแลระบบ / ผู้สอน</h4>
-<div class="row g-3" *ngIf="stats()">
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm p-3">
-      <div class="text-muted small">บทเรียนทั้งหมด</div>
-      <div class="fs-2 fw-bold text-primary">{{ stats().lessons }}</div>
-      <a routerLink="/admin/lessons" class="small">จัดการบทเรียน</a>
+<div class="mb-4">
+  <h3 class="fw-bold mb-1 text-dark">แดชบอร์ดผู้ดูแลระบบ</h3>
+  <p class="text-muted small mb-0">จัดการเนื้อหา ผู้เรียน และติดตามสถิติการเรียนจริงจากฐานข้อมูล</p>
+</div>
+
+<div *ngIf="message()" class="alert alert-success border-0 rounded-4 py-2 px-3 small mb-3">{{ message() }}</div>
+<div *ngIf="errorMsg()" class="alert alert-danger border-0 rounded-4 py-2 px-3 small mb-3">{{ errorMsg() }}</div>
+
+<!-- 4 KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="cb-card p-4 d-flex align-items-center gap-3">
+      <div class="kpi-icon-circle icon-purple"><i class="fa-solid fa-users"></i></div>
+      <div>
+        <div class="fs-4 fw-bold text-dark">{{ stats()?.learners ?? 0 }}</div>
+        <div class="small text-muted">นักเรียนทั้งหมด</div>
+      </div>
     </div>
   </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm p-3">
-      <div class="text-muted small">คำถามในคลังทั้งหมด</div>
-      <div class="fs-2 fw-bold text-success">{{ stats().questions }}</div>
-      <a routerLink="/admin/questions" class="small">จัดการคำถาม</a>
+  <div class="col-sm-6 col-xl-3">
+    <div class="cb-card p-4 d-flex align-items-center gap-3">
+      <div class="kpi-icon-circle icon-green"><i class="fa-solid fa-user-check"></i></div>
+      <div>
+        <div class="fs-4 fw-bold text-dark">{{ stats()?.activeLearners ?? 0 }}</div>
+        <div class="small text-muted">นักเรียนที่เข้าใช้งาน</div>
+      </div>
     </div>
   </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm p-3">
-      <div class="text-muted small">Knowledge Tags</div>
-      <div class="fs-2 fw-bold text-info">{{ stats().tags }}</div>
-      <a routerLink="/admin/tags" class="small">จัดการป้ายกำกับ</a>
+  <div class="col-sm-6 col-xl-3">
+    <div class="cb-card p-4 d-flex align-items-center gap-3">
+      <div class="kpi-icon-circle icon-sky"><i class="fa-solid fa-book-open"></i></div>
+      <div>
+        <div class="fs-4 fw-bold text-dark">{{ stats()?.lessons ?? 0 }}</div>
+        <div class="small text-muted">บทเรียน ({{ stats()?.questions ?? 0 }} ข้อสอบ)</div>
+      </div>
     </div>
   </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm p-3">
-      <div class="text-muted small">ผู้เรียน / ครั้งที่ตอบจริง</div>
-      <div class="fs-2 fw-bold text-dark">{{ stats().learners }} / {{ stats().totalAttempts }}</div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="cb-card p-4 d-flex align-items-center gap-3">
+      <div class="kpi-icon-circle icon-amber"><i class="fa-solid fa-award"></i></div>
+      <div>
+        <div class="fs-4 fw-bold text-dark">{{ stats()?.avgAccuracy ?? 0 }}%</div>
+        <div class="small text-muted">คะแนนเฉลี่ยจากคำตอบจริง</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 Sub-tabs: นักเรียน | บทเรียน | แบบฝึกหัด / คลังข้อสอบ | สถิติ -->
+<div class="cb-card p-1.5 mb-4 d-flex gap-1 overflow-auto">
+  <button
+    (click)="setTab('students')"
+    class="btn btn-sm flex-grow-1 rounded-3 py-2 fw-semibold"
+    [ngClass]="activeTab() === 'students' ? 'bg-light shadow-sm text-dark' : 'text-muted'">
+    <i class="fa-solid fa-users me-1"></i> นักเรียน
+  </button>
+  <button
+    (click)="setTab('lessons')"
+    class="btn btn-sm flex-grow-1 rounded-3 py-2 fw-semibold"
+    [ngClass]="activeTab() === 'lessons' ? 'bg-light shadow-sm text-dark' : 'text-muted'">
+    <i class="fa-solid fa-book-open me-1"></i> บทเรียน
+  </button>
+  <button
+    (click)="setTab('questions')"
+    class="btn btn-sm flex-grow-1 rounded-3 py-2 fw-semibold"
+    [ngClass]="activeTab() === 'questions' ? 'bg-light shadow-sm text-dark' : 'text-muted'">
+    <i class="fa-regular fa-file-lines me-1"></i> แบบฝึกหัด / คลังข้อสอบ
+  </button>
+  <button
+    (click)="setTab('stats')"
+    class="btn btn-sm flex-grow-1 rounded-3 py-2 fw-semibold"
+    [ngClass]="activeTab() === 'stats' ? 'bg-light shadow-sm text-dark' : 'text-muted'">
+    <i class="fa-solid fa-chart-column me-1"></i> สถิติ
+  </button>
+</div>
+
+<!-- TAB 1: STUDENTS -->
+<div *ngIf="activeTab() === 'students'" class="cb-card p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h6 class="fw-bold mb-0">รายชื่อนักเรียน</h6>
+      <div class="text-muted small">จัดการและติดตามความก้าวหน้าของนักเรียน</div>
+    </div>
+    <input
+      type="text"
+      [ngModel]="studentSearch()"
+      (ngModelChange)="studentSearch.set($event)"
+      class="form-control form-control-sm rounded-3"
+      style="max-width: 240px;"
+      placeholder="ค้นหานักเรียน...">
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="text-muted small">
+        <tr>
+          <th>นักเรียน</th>
+          <th>สถานะ Pre-test</th>
+          <th>ความก้าวหน้า</th>
+          <th>จำนวนคำตอบจริง</th>
+          <th>สถานะ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of filteredStudents()">
+          <td>
+            <div class="d-flex align-items-center gap-2.5">
+              <span class="cb-avatar">{{ getInitial(u.name) }}</span>
+              <div>
+                <div class="fw-semibold small">{{ u.name }}</div>
+                <div class="text-muted" style="font-size:0.75rem;">&#64;{{ u.username }}</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="pretest-pill" [ngClass]="u.hasPretest ? 'pill-green' : 'pill-amber'">
+              {{ u.hasPretest ? 'ทำ Pre-test แล้ว' : 'รอทำ Pre-test' }}
+            </span>
+          </td>
+          <td style="min-width:160px;">
+            <div class="d-flex align-items-center gap-2">
+              <div class="progress flex-grow-1" style="height:6px;">
+                <div class="progress-bar" style="background:#5b4ce6;" [style.width.%]="u.progressPct"></div>
+              </div>
+              <span class="small fw-semibold">{{ u.progressPct }}%</span>
+            </div>
+          </td>
+          <td class="small">{{ u.attempts }} ครั้ง</td>
+          <td><span class="pretest-pill pill-purple">ใช้งาน</span></td>
+        </tr>
+        <tr *ngIf="filteredStudents().length === 0">
+          <td colspan="5" class="text-center text-muted small py-4">ไม่พบรายชื่อนักเรียน</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 2: LESSONS -->
+<div *ngIf="activeTab() === 'lessons'" class="cb-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h6 class="fw-bold mb-0">จัดการบทเรียน (UC-21)</h6>
+      <div class="text-muted small">สร้าง แก้ไข และจัดการบทเรียนทั้งหมด</div>
+    </div>
+    <button (click)="openLessonForm()" class="btn cb-btn-primary btn-sm px-3">+ เพิ่มบทเรียนใหม่</button>
+  </div>
+
+  <div *ngIf="showLessonForm" class="p-3 rounded-4 bg-light border mb-3">
+    <div class="row g-2 mb-2">
+      <div class="col-md-2">
+        <input type="number" [(ngModel)]="lessonForm.order_index" class="form-control form-control-sm" placeholder="ลำดับ">
+      </div>
+      <div class="col-md-5">
+        <input type="text" [(ngModel)]="lessonForm.title" class="form-control form-control-sm" placeholder="ชื่อบทเรียน">
+      </div>
+      <div class="col-md-5">
+        <input type="text" [(ngModel)]="lessonForm.description" class="form-control form-control-sm" placeholder="ระดับ Bloom / คำอธิบาย">
+      </div>
+    </div>
+    <div class="d-flex gap-2">
+      <button (click)="saveLesson()" class="btn cb-btn-primary btn-sm px-3">บันทึก</button>
+      <button (click)="showLessonForm = false" class="btn btn-secondary btn-sm">ยกเลิก</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="text-muted small">
+        <tr>
+          <th>บทที่</th>
+          <th>บทเรียน</th>
+          <th>ระดับ Bloom</th>
+          <th>จำนวนข้อสอบ</th>
+          <th>สถานะ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of lessons()">
+          <td class="small fw-semibold">{{ l.order_index }}</td>
+          <td class="fw-semibold small">{{ l.title }}</td>
+          <td class="small text-muted">{{ l.description }}</td>
+          <td class="small">{{ l.questionCount }} ข้อ</td>
+          <td><span class="pretest-pill pill-purple">เผยแพร่</span></td>
+          <td>
+            <button (click)="openLessonForm(l)" class="btn btn-sm btn-light border me-1"><i class="fa-regular fa-pen-to-square"></i></button>
+            <button (click)="deleteLesson(l.id)" class="btn btn-sm btn-light border text-danger"><i class="fa-regular fa-trash-can"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 3: QUESTIONS -->
+<div *ngIf="activeTab() === 'questions'" class="cb-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h6 class="fw-bold mb-0">จัดการแบบฝึกหัดและคลังข้อสอบ (UC-20)</h6>
+      <div class="text-muted small">ข้อสอบทั้งหมด {{ questions().length }} ข้อ</div>
+    </div>
+    <button (click)="openQuestionForm()" class="btn cb-btn-primary btn-sm px-3">+ เพิ่มข้อสอบใหม่</button>
+  </div>
+
+  <div *ngIf="showQuestionForm" class="p-3 rounded-4 bg-light border mb-3">
+    <div class="row g-2 mb-2">
+      <div class="col-md-6">
+        <select [(ngModel)]="questionForm.tagId" class="form-select form-select-sm">
+          <option *ngFor="let t of tags()" [ngValue]="t.id">{{ t.tag_name }}</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <select [(ngModel)]="questionForm.difficulty" class="form-select form-select-sm">
+          <option value="EASY">EASY</option>
+          <option value="MEDIUM">MEDIUM</option>
+          <option value="HARD">HARD</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <input type="text" [(ngModel)]="questionForm.question_text" class="form-control form-control-sm" placeholder="ข้อความคำถาม...">
+      </div>
+      <div class="col-md-3"><input type="text" [(ngModel)]="questionForm.choiceA" class="form-control form-control-sm" placeholder="ตัวเลือก A (เฉลย)"></div>
+      <div class="col-md-3"><input type="text" [(ngModel)]="questionForm.choiceB" class="form-control form-control-sm" placeholder="ตัวเลือก B"></div>
+      <div class="col-md-3"><input type="text" [(ngModel)]="questionForm.choiceC" class="form-control form-control-sm" placeholder="ตัวเลือก C"></div>
+      <div class="col-md-3"><input type="text" [(ngModel)]="questionForm.choiceD" class="form-control form-control-sm" placeholder="ตัวเลือก D"></div>
+      <div class="col-12"><input type="text" [(ngModel)]="questionForm.explanation" class="form-control form-control-sm" placeholder="คำอธิบายเฉลย"></div>
+    </div>
+    <button (click)="saveQuestion()" class="btn cb-btn-primary btn-sm px-3 me-2">บันทึกข้อสอบ</button>
+    <button (click)="showQuestionForm = false" class="btn btn-secondary btn-sm">ยกเลิก</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="text-muted small">
+        <tr>
+          <th>โจทย์คำถาม</th>
+          <th>บทเรียน</th>
+          <th>Tag</th>
+          <th>ระดับ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let q of questions()">
+          <td class="small" style="max-width:360px;">{{ q.question_text }}</td>
+          <td class="small">บทที่ {{ q.chapterNo }}</td>
+          <td><span class="badge bg-light text-dark border">{{ q.tag_name }}</span></td>
+          <td>
+            <span class="pretest-pill" [ngClass]="q.difficulty === 'EASY' ? 'pill-green' : (q.difficulty === 'MEDIUM' ? 'pill-amber' : 'pill-red')">
+              {{ q.difficulty }}
+            </span>
+          </td>
+          <td>
+            <button (click)="deleteQuestion(q.id)" class="btn btn-sm btn-light border text-danger"><i class="fa-regular fa-trash-can"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TAB 4: STATS -->
+<div *ngIf="activeTab() === 'stats'" class="row g-4">
+  <div class="col-md-6">
+    <div class="cb-card p-4 h-100">
+      <h6 class="fw-bold mb-1">ภาพรวมการเรียน (ข้อมูลจริงในระบบ)</h6>
+      <p class="text-muted small mb-3">สถิติจากฐานข้อมูล PostgreSQL</p>
+      <div class="d-flex justify-content-between py-2 border-bottom small">
+        <span>จำนวนผู้เรียนที่ลงทะเบียน</span><strong>{{ stats()?.learners ?? 0 }} คน</strong>
+      </div>
+      <div class="d-flex justify-content-between py-2 border-bottom small">
+        <span>จำนวนการทำแบบทดสอบทั้งหมด</span><strong>{{ stats()?.totalAttempts ?? 0 }} ครั้ง</strong>
+      </div>
+      <div class="d-flex justify-content-between py-2 small">
+        <span>จำนวนข้อสอบในคลัง</span><strong>{{ stats()?.questions ?? 0 }} ข้อ</strong>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="cb-card p-4 h-100">
+      <h6 class="fw-bold mb-1">ความถูกต้องแยกตามหัวข้อ (Knowledge Tags)</h6>
+      <p class="text-muted small mb-3">คำนวณจากผลการเรียนจริงในระบบ</p>
+      <div *ngFor="let t of tagStats()" class="mb-2.5">
+        <div class="d-flex justify-content-between small mb-1">
+          <span>{{ t.tag_name }}</span>
+          <span>{{ t.attempts > 0 ? t.accuracy + '% (' + t.attempts + ' ครั้ง)' : 'ยังไม่มีข้อมูล' }}</span>
+        </div>
+        <div class="progress" style="height:6px;">
+          <div class="progress-bar" style="background:#5b4ce6;" [style.width.%]="t.accuracy"></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

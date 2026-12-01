@@ -5,6 +5,7 @@ const lessonController = require("../controllers/lessonController");
 const quizController = require("../controllers/quizController");
 const { verifyToken, requireAdmin } = require("../middlewares/authMiddleware");
 const learnerCompatRoutes = require("./learnerCompat.routes");
+const adminCompatRoutes = require("./adminCompat.routes");
 
 // Public
 router.post("/auth/register", authController.register);
@@ -12,6 +13,7 @@ router.post("/auth/login", authController.login);
 
 // Learner & Quiz Compatibility Routes (mapped to Prisma schema)
 router.use(learnerCompatRoutes);
+router.use("/admin", adminCompatRoutes);
 
 // Student & Admin
 router.get("/modules", verifyToken, lessonController.getAllModulesWithProgress);

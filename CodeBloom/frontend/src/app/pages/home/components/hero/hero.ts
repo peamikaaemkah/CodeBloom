@@ -117,8 +117,18 @@ export class Hero implements OnInit {
   }
 
   onGetStarted(): void {
-    this.isLoggedIn = !!(localStorage.getItem('user') || sessionStorage.getItem('user'));
+    const rawUser = localStorage.getItem('user') || sessionStorage.getItem('user');
+    this.isLoggedIn = !!rawUser;
     if (this.isLoggedIn) {
+      try {
+        const user = JSON.parse(rawUser!);
+        if (user?.role === 'ADMIN') {
+          this.router.navigate(['/admin']);
+          return;
+        }
+      } catch {
+        // fallback to learner dashboard
+      }
       this.router.navigate(['/app/dashboard']);
     } else {
       this.needLogin.emit();
