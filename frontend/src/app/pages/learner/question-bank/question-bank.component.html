@@ -1,0 +1,183 @@
+<div>
+  <div class="v5-ph">
+    <h1>คลังโจทย์ฝึกทักษะ (Question Bank)</h1>
+    <p>เลือกบทเรียนเพื่อดูโจทย์ตามหัวข้อย่อย (Tags) และฝึกทำโจทย์ตามระดับความยาก</p>
+  </div>
+
+  <!-- Chapter chips -->
+  <div class="cb-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+      <span class="v5-cap" style="font-size:13px;">เลือกบทเรียน (CHAPTERS)</span>
+      <span class="v5-cap" style="font-size:13px;">กำลังแสดง:
+        <b class="text-primary">{{ selectedLesson() ? 'บทที่ ' + selectedLesson().order_index + ': ' + (selectedLesson().title | chapterTitle) : 'ทั้งหมด' }} ({{ lessonQuestions().length }} ข้อ)</b>
+      </span>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" (click)="pickLesson('ALL')" class="v5-chp" [class.on]="selectedLessonId() === 'ALL'">
+        ทั้งหมด <span class="c">{{ allQuestions().length }}</span>
+      </button>
+      <button *ngFor="let l of lessons()" type="button" (click)="pickLesson(l.id)" class="v5-chp" [class.on]="selectedLessonId() === l.id">
+        บทที่ {{ l.order_index }}: {{ l.title | chapterTitle }} <span class="c">{{ countFor(l.id) }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tag cards (Design v5) -->
+  <ng-container *ngIf="selectedTagId() === null">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h3 class="v5-h3">หมวดหมู่โจทย์แยกตาม Tag <span class="pretest-pill pill-gray ms-1">{{ tagCards().length }} Tag</span></h3>
+      <span class="v5-cap" style="font-size:13px;">คลิกที่การ์ด Tag เพื่อเข้าไปทำโจทย์เฉพาะหัวข้อนั้น</span>
+    </div>
+
+    <div *ngIf="loading()" class="text-center py-5"><div class="spinner-border"></div></div>
+    <div *ngIf="!loading() && tagCards().length === 0" class="cb-card p-5 text-center text-muted">ยังไม่มีโจทย์ในบทนี้</div>
+
+    <div class="row g-4" *ngIf="!loading()">
+      <div *ngFor="let t of tagCards()" class="col-md-6 col-lg-4">
+        <div class="cb-card lift qb-tag h-100" (click)="openTag(t.id)">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="pretest-pill pill-blue">บทที่ {{ t.order_index }}</span>
+            <span class="v5-cap" style="font-size:12.5px;color:var(--t2);">ทำแล้ว {{ t.solved }}/{{ t.total }} ข้อ</span>
+          </div>
+          <h3 class="qb-tag-title">{{ t.name }}</h3>
+          <p class="small text-muted mb-3">{{ t.lesson_title | chapterTitle }}</p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span *ngIf="t.EASY" class="pretest-pill pill-green">ง่าย {{ t.EASY }}</span>
+            <span *ngIf="t.MEDIUM" class="pretest-pill pill-amber">ปานกลาง {{ t.MEDIUM }}</span>
+            <span *ngIf="t.HARD" class="pretest-pill pill-red">ยาก {{ t.HARD }}</span>
+          </div>
+          <div class="v5-bar thin mt-auto mb-3"><i [style.width.%]="t.total ? (t.solved / t.total) * 100 : 0"></i></div>
+          <button type="button" class="btn btn-primary w-100 py-2" (click)="$event.stopPropagation(); openTag(t.id)">
+            ดูโจทย์ใน Tag นี้ ({{ t.total }} ข้อ) <i class="fa-solid fa-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="selectedTagId() !== null">
+  <button type="button" class="v5-back border-0 bg-transparent p-0" (click)="selectedTagId.set(null)">
+    <i class="fa-solid fa-arrow-left"></i> กลับไปหมวดหมู่ Tag
+  </button>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <span class="pretest-pill pill-blue">บทที่ {{ selectedTag()?.order_index }}</span>
+    <h2 class="mb-0" style="font-size:22px;">{{ selectedTag()?.name }}</h2>
+  </div>
+
+  <!-- Filters -->
+  <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <div class="position-relative flex-grow-1" style="max-width:340px;">
+      <i class="fa-solid fa-magnifying-glass position-absolute text-muted" style="left:14px;top:50%;transform:translateY(-50%);font-size:13px;"></i>
+      <input type="text"
+             [ngModel]="search()"
+             (ngModelChange)="search.set($event)"
+             class="form-control"
+             style="padding-left:38px;"
+             placeholder="ค้นหาโจทย์...">
+    </div>
+    <div class="v5-seg">
+      <button type="button" (click)="difficulty.set('ALL')" [class.on]="difficulty() === 'ALL'">ทุกระดับ</button>
+      <button type="button" (click)="difficulty.set('EASY')" [class.on]="difficulty() === 'EASY'">ง่าย</button>
+      <button type="button" (click)="difficulty.set('MEDIUM')" [class.on]="difficulty() === 'MEDIUM'">ปานกลาง</button>
+      <button type="button" (click)="difficulty.set('HARD')" [class.on]="difficulty() === 'HARD'">ยาก</button>
+    </div>
+    <div class="form-check form-switch mb-0 d-flex align-items-center gap-2 ms-auto">
+      <input class="form-check-input" id="qbShowDone"
+             type="checkbox"
+             [ngModel]="showCompleted()"
+             (ngModelChange)="showCompleted.set($event)">
+      <label class="small text-muted" for="qbShowDone">แสดงโจทย์ที่ทำแล้ว</label>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Right Question List -->
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="v5-h3">โจทย์ทั้งหมด <span class="pretest-pill pill-gray ms-1">{{ filteredQuestions().length }} ข้อ</span></h3>
+        <span class="small text-muted">ทำแล้ว <strong class="text-success">{{ selectedTag()?.solved || 0 }}</strong> / {{ selectedTag()?.total || 0 }} ข้อ</span>
+      </div>
+
+      <div *ngIf="loading()" class="text-center py-5">
+        <div class="spinner-border"></div>
+      </div>
+
+      <div *ngIf="!loading() && filteredQuestions().length === 0" class="cb-card p-5 text-center text-muted">
+        ไม่พบโจทย์คำถามตามเงื่อนไขที่ค้นหา
+      </div>
+
+      <div class="d-flex flex-column gap-3" *ngIf="!loading()">
+        <div *ngFor="let q of filteredQuestions()"
+             class="cb-card lift p-3 p-md-4"
+             [class.v5-cur-frame]="activeSolveId() === q.id">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3" style="flex: 1; min-width: 240px;">
+              <div class="kpi-icon-circle"
+                   [ngClass]="q.solved ? 'icon-green' : 'icon-blue'">
+                <i [class]="q.solved ? 'fa-solid fa-check' : 'fa-solid fa-code'"></i>
+              </div>
+              <div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                  <span class="pretest-pill"
+                        [ngClass]="q.difficulty === 'EASY' ? 'pill-green' : (q.difficulty === 'MEDIUM' ? 'pill-amber' : 'pill-red')">
+                    {{ q.difficulty === 'EASY' ? 'ง่าย' : (q.difficulty === 'MEDIUM' ? 'ปานกลาง' : 'ยาก') }}
+                  </span>
+                  <span class="pretest-pill pill-blue">บทที่ {{ q.order_index }}</span>
+                  <span *ngFor="let t of q.tags" class="pretest-pill pill-line">{{ t.name }}</span>
+                  <span *ngIf="q.solved" class="pretest-pill pill-green"><i class="fa-solid fa-check"></i>ทำแล้ว</span>
+                </div>
+                <div class="fw-bold text-dark" style="font-family:var(--font-head);font-size:16px;">{{ q.question_text }}</div>
+              </div>
+            </div>
+
+            <button (click)="toggleSolve(q.id)"
+                    class="btn btn-sm px-3"
+                    [ngClass]="(q.solved || activeSolveId() === q.id) ? 'btn-outline-secondary' : 'btn-primary'">
+              {{ activeSolveId() === q.id ? 'ซ่อนโจทย์' : (q.solved ? 'ทำอีกครั้ง' : 'เริ่มทำ') }}
+            </button>
+          </div>
+
+          <!-- Inline Expandable Question Solver -->
+          <div *ngIf="activeSolveId() === q.id" class="mt-3 pt-3 border-top">
+            <div *ngIf="q.code_snippet" class="code-box mb-3">{{ q.code_snippet }}</div>
+
+            <div class="row g-2 mb-3">
+              <div *ngFor="let opt of q.options" class="col-md-6">
+                <button
+                  type="button"
+                  (click)="q.selected = opt.option_key"
+                  class="btn w-100 text-start quiz-option-row d-flex align-items-center gap-2"
+                  [class.selected]="q.selected === opt.option_key"
+                >
+                  <span class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+                        style="width:26px;height:26px;font-size:0.72rem;"
+                        [style.color]="q.selected === opt.option_key ? '#fff' : '#475569'"
+                        [style.background]="q.selected === opt.option_key ? '#2563eb' : '#f1f5f9'">
+                    {{ opt.option_key }}
+                  </span>
+                  <span>{{ opt.option_text }}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button (click)="submitAnswer(q)" [disabled]="!q.selected || q.submitting" class="btn btn-primary btn-sm px-3">
+                ส่งคำตอบ
+              </button>
+            </div>
+
+            <div *ngIf="q.feedback" class="mt-3 p-3 rounded-4 border"
+                 [ngClass]="q.feedback.is_correct ? 'bg-success-subtle border-success-subtle' : 'bg-danger-subtle border-danger-subtle'">
+              <div class="fw-bold small">
+                {{ q.feedback.is_correct ? 'ถูกต้อง! บันทึกและอัปเดตระดับความรู้สะสมแล้ว' : 'ไม่ถูกต้อง (เฉลย: ' + q.feedback.correct_option + ')' }}
+              </div>
+              <div class="small mt-1">{{ q.feedback.explanation }}</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </ng-container>
+</div>

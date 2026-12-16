@@ -1,0 +1,273 @@
+// CodeBloom — Adaptive Learning System
+// Schema ฉบับปรับปรุง (18 ตาราง) ต่อยอดจาก ER บทที่ 3 (16 ตาราง)
+// [ใหม่] = ตาราง/คอลัมน์ที่เพิ่ม   [ปรับ] = ของเดิมที่แก้
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum QuestionTypeEnum {
+  MULTIPLE_CHOICE
+  FILL_IN_BLANK
+  MATCHING
+
+  @@map("question_type_enum")
+}
+
+// [ใหม่] สถานะรอบการสอบ
+enum ResultStatus {
+  IN_PROGRESS
+  COMPLETED
+
+  @@map("result_status_enum")
+}
+
+model Role {
+  roleId   Int    @id @default(autoincrement()) @map("role_id")
+  roleName String @unique @map("role_name") @db.VarChar(50)
+  users    User[]
+
+  @@map("role")
+}
+
+model User {
+  userId           Int                @id @default(autoincrement()) @map("user_id")
+  roleId           Int                @map("role_id") // [ปรับ] บังคับต้องมี role
+  username         String             @unique @map("username") @db.VarChar(100)
+  passwordHash     String             @map("password_hash") @db.VarChar(255)
+  name             String             @map("name") @db.VarChar(100)
+  email            String             @unique @map("email") @db.VarChar(100)
+  createdAt        DateTime           @default(now()) @map("created_at")
+  role             Role               @relation(fields: [roleId], references: [roleId], onDelete: Restrict)
+  submissions      Submission[]
+  results          Result[]
+  userMasteries    UserMastery[]
+  learningProgress LearningProgress[]
+  learningPath     LearningPath? // [ใหม่]
+
+  @@map("user")
+}
+
+model Lesson {
+  lessonId          Int                @id @default(autoincrement()) @map("lesson_id")
+  orderIndex        Int                @unique @map("order_index") // [ใหม่] ลำดับบท 1-4
+  lessonName        String             @map("lesson_name") @db.VarChar(200)
+  description       String?            @map("description") // [ใหม่] รายละเอียดบท (UC-21)
+  createdAt         DateTime           @default(now()) @map("created_at")
+  updatedAt         DateTime           @default(now()) @updatedAt @map("updated_at")
+  lessonTags        LessonTag[]
+  subLessons        SubLesson[]
+  quizzes           Quiz[]
+  learningProgress  LearningProgress[]
+  startingForPaths  LearningPath[] // [ใหม่]
+
+  @@map("lesson")
+}
+
+model KnowledgeTag {
+  tagId         Int            @id @default(autoincrement()) @map("tag_id")
+  tagName       String         @unique @map("tag_name") @db.VarChar(100)
+  lessonTags    LessonTag[]
+  subLessonTags SubLessonTag[]
+  questions     Question[]
+  userMasteries UserMastery[]
+
+  @@map("knowledge_tag")
+}
+
+model LessonTag {
+  lessonId     Int          @map("lesson_id")
+  tagId        Int          @map("tag_id")
+  lesson       Lesson       @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+  knowledgeTag KnowledgeTag @relation(fields: [tagId], references: [tagId], onDelete: Cascade)
+
+  @@id([lessonId, tagId])
+  @@unique([tagId]) // [ปรับ] 1 Tag อยู่ได้บทเดียว
+  @@map("lesson_tag")
+}
+
+model SubLesson {
+  subLessonId   Int            @id @default(autoincrement()) @map("sub_lesson_id")
+  lessonId      Int            @map("lesson_id") // [ปรับ] บังคับต้องอยู่ในบท
+  orderIndex    Int            @default(0) @map("order_index") // [ใหม่] ลำดับหัวข้อในบท
+  subLessonName String         @map("sub_lesson_name") @db.VarChar(200)
+  contentBody   String?        @map("content_body") // [ใหม่] เนื้อหาในตัว
+  contentUrl    String?        @map("content_url") @db.VarChar(255)
+  contentType   String?        @map("content_type") @db.VarChar(50)
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @default(now()) @updatedAt @map("updated_at")
+  lesson        Lesson         @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+  subLessonTags SubLessonTag[]
+
+  @@unique([lessonId, orderIndex]) // [ใหม่]
+  @@map("sub_lesson")
+}
+
+model SubLessonTag {
+  subLessonId  Int          @map("sub_lesson_id")
+  tagId        Int          @map("tag_id")
+  subLesson    SubLesson    @relation(fields: [subLessonId], references: [subLessonId], onDelete: Cascade)
+  knowledgeTag KnowledgeTag @relation(fields: [tagId], references: [tagId], onDelete: Cascade)
+
+  @@id([subLessonId, tagId])
+  @@map("sub_lesson_tag")
+}
+
+model DifficultyLevel {
+  levelId   Int        @id @default(autoincrement()) @map("level_id")
+  levelName String     @unique @map("level_name") @db.VarChar(50)
+  questions Question[]
+
+  @@map("difficulty_level")
+}
+
+model QuizType {
+  typeId   Int    @id @default(autoincrement()) @map("type_id")
+  typeName String @unique @map("type_name") @db.VarChar(100) // PRETEST / EXERCISE / POSTTEST / BANK
+  quizzes  Quiz[]
+
+  @@map("quiz_type")
+}
+
+model Quiz {
+  quizId        Int        @id @default(autoincrement()) @map("quiz_id")
+  typeId        Int?       @map("type_id")
+  lessonId      Int?       @map("lesson_id") // null = Pre-test (ครอบคลุมทุกบท)
+  quizName      String     @map("quiz_name") @db.VarChar(200)
+  totalQuestion Int        @default(10) @map("total_question") // [ใหม่] จำนวนข้อที่สุ่มต่อรอบ
+  quizType      QuizType?  @relation(fields: [typeId], references: [typeId], onDelete: SetNull)
+  lesson        Lesson?    @relation(fields: [lessonId], references: [lessonId], onDelete: SetNull)
+  questions     Question[]
+  results       Result[]
+
+  @@map("quiz")
+}
+
+model Question {
+  questionId      Int              @id @default(autoincrement()) @map("question_id")
+  quizId          Int?             @map("quiz_id")
+  tagId           Int?             @map("tag_id")
+  levelId         Int?             @map("level_id")
+  questionText    String           @map("question_text")
+  questionType    QuestionTypeEnum @map("question_type")
+  questionData    Json?            @map("question_data")
+  correctAnswer   Json             @map("correct_answer")
+  explanation     String?          @map("explanation") // [ใหม่] คำอธิบายเฉลย
+  createdAt       DateTime         @default(now()) @map("created_at") // [ใหม่]
+  updatedAt       DateTime         @default(now()) @updatedAt @map("updated_at") // [ใหม่]
+  quiz            Quiz?            @relation(fields: [quizId], references: [quizId], onDelete: SetNull)
+  knowledgeTag    KnowledgeTag?    @relation(fields: [tagId], references: [tagId], onDelete: SetNull)
+  level           DifficultyLevel? @relation(fields: [levelId], references: [levelId], onDelete: SetNull)
+  submissions     Submission[]
+  resultQuestions ResultQuestion[] // [ใหม่]
+
+  @@index([tagId, levelId]) // [ใหม่] สุ่มข้อสอบตาม Tag + ระดับ
+  @@map("question")
+}
+
+model Submission {
+  submissionId     Int               @id @default(autoincrement()) @map("submission_id")
+  userId           Int               @map("user_id")
+  questionId       Int               @map("question_id")
+  resultId         Int?              @map("result_id") // [ใหม่] รอบสอบที่ตอบ (null = คลังโจทย์)
+  submittedAnswer  Json              @map("submitted_answer")
+  submittedAt      DateTime          @default(now()) @map("submitted_at")
+  user             User              @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  question         Question          @relation(fields: [questionId], references: [questionId], onDelete: Cascade)
+  result           Result?           @relation(fields: [resultId], references: [resultId], onDelete: Cascade)
+  submissionResult SubmissionResult?
+
+  @@index([userId]) // [ใหม่]
+  @@index([resultId]) // [ใหม่]
+  @@map("submission")
+}
+
+model SubmissionResult {
+  submissionId Int        @id @map("submission_id")
+  isPassed     Boolean    @map("is_passed")
+  submission   Submission @relation(fields: [submissionId], references: [submissionId], onDelete: Cascade)
+
+  @@map("submission_result")
+}
+
+model Result {
+  resultId      Int              @id @default(autoincrement()) @map("result_id")
+  userId        Int              @map("user_id")
+  quizId        Int?             @map("quiz_id")
+  status        ResultStatus     @default(IN_PROGRESS) @map("status") // [ใหม่]
+  score         Float            @default(0) @map("score") // [ปรับ] มีค่าเริ่มต้น 0 ระหว่างทำ
+  hintUsedCount Int              @default(0) @map("hint_used_count")
+  isPassed      Boolean          @default(false) @map("is_passed")
+  startedAt     DateTime         @default(now()) @map("started_at") // [ใหม่]
+  testDate      DateTime?        @map("test_date") // [ปรับ] เวลาส่งแบบทดสอบ (null = ยังไม่ส่ง)
+  user          User             @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  quiz          Quiz?            @relation(fields: [quizId], references: [quizId], onDelete: SetNull)
+  questions     ResultQuestion[] // [ใหม่]
+  submissions   Submission[]
+
+  @@index([userId, quizId]) // [ใหม่]
+  @@map("result")
+}
+
+// ข้อสอบที่ถูกสุ่มในแต่ละรอบ — ใช้ตอบว่ารอบนี้มีข้อไหน และสุ่มชุดใหม่ไม่ซ้ำ (R9)
+model ResultQuestion {
+  resultId   Int      @map("result_id")
+  questionId Int      @map("question_id")
+  orderNo    Int      @map("order_no")
+  result     Result   @relation(fields: [resultId], references: [resultId], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [questionId], onDelete: Cascade)
+
+  @@id([resultId, questionId])
+  @@unique([resultId, orderNo])
+  @@map("result_question")
+}
+
+model UserMastery {
+  userId       Int          @map("user_id")
+  tagId        Int          @map("tag_id")
+  masteryScore Float        @default(0) @map("mastery_score")
+  correctCount Int          @default(0) @map("correct_count")
+  wrongCount   Int          @default(0) @map("wrong_count")
+  lastUpdated  DateTime     @default(now()) @updatedAt @map("last_updated")
+  user         User         @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  knowledgeTag KnowledgeTag @relation(fields: [tagId], references: [tagId], onDelete: Cascade)
+
+  @@id([userId, tagId])
+  @@map("user_mastery")
+}
+
+model LearningProgress {
+  progressId      Int      @id @default(autoincrement()) @map("progress_id")
+  userId          Int      @map("user_id")
+  lessonId        Int      @map("lesson_id")
+  progressPercent Int      @default(0) @map("progress_percent")
+  isUnlocked      Boolean  @default(false) @map("is_unlocked")
+  isPassed        Boolean  @default(false) @map("is_passed")
+  reason          String?  @map("reason") // [ใหม่] เหตุผลที่ล็อก/ปลดล็อก
+  lastAccess      DateTime @default(now()) @map("last_access")
+  user            User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  lesson          Lesson   @relation(fields: [lessonId], references: [lessonId], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("learning_progress")
+}
+
+// ผลวิเคราะห์ Pre-test ของผู้เรียน 1 คน = 1 เส้นทาง (R1, R2, UC-18)
+model LearningPath {
+  pathId           Int      @id @default(autoincrement()) @map("path_id")
+  userId           Int      @unique @map("user_id")
+  startingLessonId Int?     @map("starting_lesson_id")
+  recommendBank    Boolean  @default(false) @map("recommend_bank")
+  summaryNote      String?  @map("summary_note")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at")
+  user             User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  startingLesson   Lesson?  @relation(fields: [startingLessonId], references: [lessonId], onDelete: SetNull)
+
+  @@map("learning_path")
+}

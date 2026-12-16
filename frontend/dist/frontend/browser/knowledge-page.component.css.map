@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/knowledge/knowledge-page.component.css"],
+  "sourcesContent": ["/* Knowledge analysis specific styles */\n\n.dash-rec { padding: 14px 16px; border-radius: 14px; background: var(--yel-0); border: 1px solid var(--yel-1); }\n"],
+  "mappings": ";AAEA,CAAC;AAAW,WAAS,KAAK;AAAM,iBAAe;AAAM,cAAY,IAAI;AAAU,UAAQ,IAAI,MAAM,IAAI;AAAU;",
+  "names": []
+}

@@ -1,0 +1,40 @@
+<div class="cb-admin-shell d-flex flex-column">
+  <!-- Glass navbar (Design v5, admin) -->
+  <header class="v5-nav">
+    <div class="v5-nav-in">
+      <a routerLink="/admin/dashboard" class="v5-logo">
+        <span class="mark"><i class="fa-solid fa-cube"></i></span>
+        <span class="word">OOP<b>Adaptive</b></span>
+        <span class="v5-pill-admin">Admin</span>
+      </a>
+
+      <nav class="v5-menu">
+        <a routerLink="/admin/dashboard" routerLinkActive="active"><i class="fa-solid fa-chart-pie"></i>ภาพรวม</a>
+        <a routerLink="/admin/lessons" routerLinkActive="active"><i class="fa-solid fa-book-open"></i>บทเรียน</a>
+        <a routerLink="/admin/tags" routerLinkActive="active"><i class="fa-solid fa-tags"></i>Knowledge Tags</a>
+        <a routerLink="/admin/questions" routerLinkActive="active"><i class="fa-solid fa-list-check"></i>คลังข้อสอบ</a>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="v5-user" style="cursor:default;">
+          <span class="cb-avatar">{{ (auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username || 'A').charAt(0).toUpperCase() }}</span>
+          <span class="d-none d-sm-inline">{{ auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username }}</span>
+        </span>
+        <button (click)="auth.logout()" class="btn btn-outline-danger btn-sm px-3" title="ออกจากระบบ">
+          <i class="fa-solid fa-right-from-bracket me-1"></i><span class="d-none d-md-inline">ออกจากระบบ</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="v5-menu-mobile">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">ภาพรวม</a>
+      <a routerLink="/admin/lessons" routerLinkActive="active">บทเรียน</a>
+      <a routerLink="/admin/tags" routerLinkActive="active">Knowledge Tags</a>
+      <a routerLink="/admin/questions" routerLinkActive="active">คลังข้อสอบ</a>
+    </div>
+  </header>
+
+  <main class="v5-main flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>
