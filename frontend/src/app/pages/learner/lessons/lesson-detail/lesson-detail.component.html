@@ -1,0 +1,65 @@
+<div *ngIf="loading()" class="text-center py-5"><div class="spinner-border"></div></div>
+
+<div *ngIf="error()" class="alert alert-danger">
+  {{ error() }}
+  <div class="mt-2"><a routerLink="/app/lessons" class="btn btn-sm btn-outline-danger">กลับหน้ารายการบทเรียน</a></div>
+</div>
+
+<div *ngIf="!loading() && lesson()" class="container-fluid px-0">
+  <a routerLink="/app/lessons" class="v5-back"><i class="fa-solid fa-arrow-left"></i> กลับไปหน้ารายการบทเรียน</a>
+
+  <div class="cb-card v5-card-lg p-4 p-md-5 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <span class="v5-eyebrow">บทที่ {{ lesson().order_index }}</span>
+      <span class="small text-muted">ความคืบหน้าการอ่าน <b class="text-primary">{{ progress()?.reading_percent || 0 }}%</b></span>
+    </div>
+    <h1 class="mb-2" style="font-size:28px;">{{ lesson().title | chapterTitle }}</h1>
+    <p class="text-muted mb-3">{{ lesson().description }}</p>
+    <div class="v5-bar thin mb-3"><i [style.width.%]="progress()?.reading_percent || 0"></i></div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <span *ngFor="let t of lesson().topics" class="pretest-pill pill-blue">
+        <i class="fa-solid fa-tag"></i>{{ t.knowledge_tag.tag_name }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Lesson Contents -->
+  <div *ngFor="let content of lesson().contents; let ci = index" class="cb-card mb-4">
+    <div class="card-body p-4 p-md-5">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="step-badge" style="width:32px;height:32px;">{{ ci + 1 }}</span>
+        <h2 class="mb-0" style="font-size:20px;">{{ content.title }}</h2>
+      </div>
+      <p class="lesson-body-text">{{ content.body }}</p>
+
+      <div *ngIf="content.image_url" class="my-3">
+        <img [src]="content.image_url" alt="Lesson Diagram" class="img-fluid rounded-4 border">
+      </div>
+
+      <div *ngIf="content.code_snippet" class="mt-3">
+        <div class="small fw-semibold text-muted mb-2"><i class="fa-solid fa-code me-1 text-primary"></i>ตัวอย่างโค้ด Java</div>
+        <div class="code-box">{{ content.code_snippet }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Footer -->
+  <div class="cb-card p-4 d-flex flex-wrap flex-row justify-content-between align-items-center gap-3">
+    <div>
+      <button (click)="markRead()" class="btn btn-outline-secondary">
+        <i class="fa-solid fa-check me-1"></i> บันทึกว่าอ่านเนื้อหาครบแล้ว
+      </button>
+      <span *ngIf="readSaved()" class="text-success small ms-2 fw-semibold">บันทึกเรียบร้อย!</span>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a [routerLink]="['/app/exercise', lesson().id]" class="btn btn-primary">
+        ทำแบบฝึกหัดบทที่ {{ lesson().order_index }} <i class="fa-solid fa-pen-to-square ms-1"></i>
+      </a>
+      <a [routerLink]="['/app/posttest', lesson().id]" class="btn btn-outline-primary">
+        ทำแบบทดสอบท้ายบท (Quiz) <i class="fa-solid fa-graduation-cap ms-1"></i>
+      </a>
+    </div>
+  </div>
+</div>

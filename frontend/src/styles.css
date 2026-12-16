@@ -1,0 +1,4 @@
+@import './tailwind.css';
+@import './theme-v5.css';
+
+/* src/styles.css — global styles. Design v5 tokens/components live in theme-v5.css */

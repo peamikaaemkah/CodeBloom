@@ -1,0 +1,6 @@
+.hint-pre {
+  white-space: pre-line;
+}
+
+.qb-tag { padding: 22px 22px 20px; display: flex; flex-direction: column; cursor: pointer; }
+.qb-tag-title { font-size: 19px; font-weight: 800; margin: 0 0 6px; }

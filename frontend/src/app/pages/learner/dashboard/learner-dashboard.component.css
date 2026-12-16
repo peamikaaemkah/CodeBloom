@@ -1,0 +1,69 @@
+/* Dashboard uses global Design v5 classes (src/theme-v5.css).
+   On desktop the whole dashboard fits one screen: hero + KPIs keep their size,
+   the two bottom panels take the rest and scroll inside if a chapter has many topics. */
+.dash { display: flex; flex-direction: column; gap: 16px; }
+
+.dash-hero { padding: 18px 28px; display: flex; align-items: center; gap: 24px; }
+.dash-hero .hero-text { flex: 1; min-width: 0; }
+.dash-hero .hero-title { font-size: 22px; line-height: 1.35; margin: 0 0 4px; }
+.dash-hero .hero-sub { color: var(--t3); font-size: 13.5px; margin: 0 0 12px; }
+.dash-hero .hero-actions { display: flex; gap: 10px; flex-shrink: 0; }
+.dash-hero .hero-actions .btn { font-weight: 600; white-space: nowrap; }
+
+.dash-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dash-kpis .v5-kpi { padding: 14px 18px; gap: 4px; }
+.dash-kpis .v5-kpi .fig { font-size: 24px; margin-top: 2px; }
+.dash-kpis .v5-kpi .v5-bar { margin-top: 6px; }
+
+.dash-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
+.dash-panel { padding: 18px 20px; display: flex; flex-direction: column; min-height: 0; }
+.panel-body { flex: 1; }
+
+.dash-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dash-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 0; font-size: 13px; font-weight: 600; color: var(--t2); cursor: pointer; }
+.dash-tabs button.on { background: var(--blue-0); border-color: var(--blue-3); color: var(--blue); }
+
+.klesson { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; }
+.klesson .min-w-0 { min-width: 0; }
+.ktags { display: flex; flex-direction: column; justify-content: space-around; gap: 14px; padding: 6px 0; }
+.klegend { display: flex; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; font-size: 12px; color: #475569; }
+.klegend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.klegend i.ok { background: #22C55E; } .klegend i.am { background: #F59E0B; } .klegend i.na { background: #CBD5E1; }
+
+/* Lesson rows (design v5 .lsn) */
+.lsn{display:flex;align-items:flex-start;gap:14px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:#fff;transition:border-color .2s}
+.lsn .no{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0;background:#F1F5F9;color:#64748B;font-family:var(--font-head)}
+.lsn.done .no{background:#22C55E;color:#fff}
+.lsn.cur{border:1.5px solid #60A5FA;background:#F5F9FF;box-shadow:0 0 0 4px rgba(37,99,235,.06)}
+.lsn.cur .no{background:var(--blue);color:#fff}
+.lsn h4{margin:0;font-family:var(--font-head);font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.45}
+.lsn p{margin:1px 0 0;font-size:12px;color:#475569;line-height:1.5}
+.lsn .mid{flex:1;min-width:0}
+.lsn .end{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lsn .pg{display:flex;justify-content:space-between;font-size:11.5px;margin:6px 0 4px;color:var(--ink)}
+.lsn .pg b{color:var(--blue)}
+.lsn .faint{color:#64748B}
+.lsn .v5-bar.thin{background:#DBEAFE}
+.lsn .end .btn{border-radius:999px;padding:3px 12px !important;font-size:12px;font-weight:600}
+
+/* Desktop: compact page; the two bottom panels share one height */
+@media (min-width: 992px) {
+  :host { display: block; margin: -14px 0 -40px; }
+}
+
+@media (max-width: 991.98px) {
+  .dash-hero { flex-direction: column; align-items: stretch; }
+  .dash-kpis { grid-template-columns: repeat(2, 1fr); }
+  .dash-cols { grid-template-columns: 1fr; }
+}
+
+/* Short laptop screens (e.g. 1366×768): tighter spacing */
+@media (min-width: 992px) and (max-height: 820px) {
+  .dash { gap: 12px; }
+  .dash-hero { padding: 14px 24px; }
+  .dash-hero .hero-title { font-size: 20px; }
+  .dash-kpis .v5-kpi { padding: 10px 16px; }
+  .dash-kpis .v5-kpi .fig { font-size: 21px; }
+  .lsn { padding: 9px 14px; margin-top: 7px; }
+}
+.lsn-list{display:flex;flex-direction:column;justify-content:space-between}

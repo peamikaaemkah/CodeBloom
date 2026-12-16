@@ -1,0 +1,29 @@
+<div class="mx-auto" style="max-width: 760px;">
+  <div class="v5-ph">
+    <h1>โปรไฟล์</h1>
+    <p>ข้อมูลบัญชีผู้ใช้งาน</p>
+  </div>
+
+  <div class="cb-card v5-card-lg p-4 p-md-5 profile-card">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <span class="cb-avatar" style="width:72px;height:72px;font-size:28px;font-family:var(--font-head);box-shadow:var(--sh-blue);">
+        {{ (auth.currentUser()?.fullName || auth.currentUser()?.name || auth.currentUser()?.username || '?').charAt(0).toUpperCase() }}
+      </span>
+      <div>
+        <h2 class="mb-1" style="font-size:22px;">{{ auth.currentUser()?.fullName || auth.currentUser()?.name }}</h2>
+        <div class="text-muted">&#64;{{ auth.currentUser()?.username }}</div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-4"><div class="v5-sbox"><div class="v5-cap">ชื่อ-นามสกุล</div><div class="fw-semibold text-dark">{{ auth.currentUser()?.fullName || auth.currentUser()?.name }}</div></div></div>
+      <div class="col-sm-4"><div class="v5-sbox"><div class="v5-cap">Username</div><div class="fw-semibold text-dark">{{ auth.currentUser()?.username }}</div></div></div>
+      <div class="col-sm-4"><div class="v5-sbox"><div class="v5-cap">สิทธิ์การใช้งาน (Role)</div><span class="pretest-pill pill-blue mt-1">{{ auth.currentUser()?.role }}</span></div></div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/app/knowledge" class="btn btn-outline-secondary"><i class="fa-solid fa-brain me-1"></i> ระดับความรู้รายหัวข้อ</a>
+      <button (click)="auth.logout()" class="btn btn-outline-danger"><i class="fa-solid fa-right-from-bracket me-1"></i> ออกจากระบบ</button>
+    </div>
+  </div>
+</div>

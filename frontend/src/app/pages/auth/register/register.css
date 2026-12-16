@@ -1,0 +1,45 @@
+.ax-card { position: relative; background: #fff; border: 1px solid var(--line, #E2E8F0); border-radius: 24px; padding: 26px 30px 22px; box-shadow: 0 40px 80px -24px rgba(15,23,42,.35); font-family: var(--font-body); }
+.ax-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #F1F5F9; color: #64748B; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.ax-close:hover { background: #E2E8F0; color: #0F172A; }
+.ax-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 18px; color: #0F172A; margin-bottom: 16px; }
+.ax-brand b { color: #713F12; font-weight: 700; }
+.ax-mark { width: 34px; height: 34px; border-radius: 11px; background: #2563EB; color: #fff; display: grid; place-items: center; font-size: 15px; box-shadow: 0 6px 14px -4px rgba(37,99,235,.45); }
+.ax-title { font-family: var(--font-head); font-size: 24px; font-weight: 800; color: #0F172A; margin: 0 0 4px; }
+.ax-sub { font-size: 14px; color: #64748B; margin: 0 0 16px; }
+.ax-form { display: flex; flex-direction: column; gap: 13px; }
+.ax-label { display: block; font-size: 14px; font-weight: 600; color: #1E293B; margin-bottom: 7px; }
+.ax-label .opt { font-weight: 400; color: #94A3B8; }
+.ax-field { position: relative; }
+.ax-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px; pointer-events: none; }
+.ax-input { width: 100%; padding: 11px 14px 11px 40px; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; font-size: 14.5px; color: #0F172A; font-family: var(--font-body); transition: border-color .2s, box-shadow .2s; }
+.ax-input.has-eye { padding-right: 44px; }
+.ax-input::placeholder { color: #94A3B8; }
+.ax-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 4px #EFF6FF; }
+.ax-input.bad { border-color: #F87171; }
+.ax-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: none; color: #94A3B8; cursor: pointer; border-radius: 8px; }
+.ax-eye:hover { color: #2563EB; }
+.ax-hint { font-size: 12.5px; color: #64748B; margin: 6px 0 0; }
+.ax-hint.err { color: #DC2626; }
+.ax-submit { margin-top: 4px; width: 100%; padding: 14px 18px; border: 0; border-radius: 12px; background: #2563EB; color: #fff; font-family: var(--font-body); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(37,99,235,.6); transition: background .2s, transform .15s; }
+.ax-submit:hover:not(:disabled) { background: #1D4ED8; }
+.ax-submit:active:not(:disabled) { transform: scale(.99); }
+.ax-submit:disabled { opacity: .6; cursor: default; }
+.ax-switch { text-align: center; font-size: 14px; color: #64748B; margin: 16px 0 0; }
+.ax-switch a { color: #2563EB !important; font-weight: 700; margin-left: 4px; cursor: pointer; text-decoration: none; }
+.ax-switch a:hover { text-decoration: underline; }
+.ax-strength { display: flex; gap: 6px; margin-top: 8px; }
+.ax-strength i { flex: 1; height: 4px; border-radius: 999px; background: #F1F5F9; transition: background .2s; }
+
+.ax-toast { background: #fff; border: 1px solid #F1F5F9; border-radius: 16px; padding: 14px 20px; display: flex; align-items: center; gap: 12px; min-width: 280px; max-width: 380px; box-shadow: 0 20px 40px -12px rgba(15,23,42,.25); font-family: var(--font-body); }
+.ax-toast-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
+.ax-toast-ic.success { background: #F0FDF4; color: #22C55E; }
+.ax-toast-ic.error { background: #FEF2F2; color: #EF4444; }
+.ax-toast-ic.info { background: #EFF6FF; color: #2563EB; }
+.ax-toast .t { margin: 0; font-size: 14px; font-weight: 700; color: #0F172A; }
+.ax-toast .m { margin: 0; font-size: 12.5px; color: #64748B; }
+
+@keyframes modalCardIn { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
+.modal-card-animate { animation: modalCardIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.toast-container { transform: translateY(80px); opacity: 0; transition: all .5s ease; pointer-events: none; }
+.toast-container.show { transform: none; opacity: 1; pointer-events: auto; }
+@media (max-width:480px){.ax-card{padding:22px 18px}}

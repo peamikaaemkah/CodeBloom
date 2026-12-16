@@ -1,0 +1,168 @@
+<div *ngIf="loading()" class="text-center py-5">
+  <div class="spinner-border" role="status"></div>
+  <p class="mt-2 text-muted small">กำลังโหลดข้อมูลการเรียนรู้...</p>
+</div>
+
+<div *ngIf="error()" class="alert alert-danger">{{ error() }}</div>
+
+<div *ngIf="!loading() && data()" class="dash">
+  <!-- ═══ Hero: next step ═══ -->
+  <section class="cb-card dash-hero v5-up">
+    <div class="hero-text">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="v5-eyebrow">{{ nextStep().key === 'PRETEST' ? 'ขั้นตอนแรก' : (nextStep().key === 'DONE' || nextStep().key === 'FINAL' ? 'เรียนครบทุกบทแล้ว' : 'ขั้นตอนถัดไป') }}</span>
+        <span *ngIf="isLastLesson()" class="v5-eyebrow y"><i class="fa-solid fa-flag-checkered"></i> บทเรียนสุดท้าย</span>
+        <span *ngIf="nextStep().key !== 'PRETEST' && nextStep().key !== 'DONE' && nextStep().key !== 'FINAL'" class="v5-eyebrow y"><i class="fa-solid fa-bolt"></i> แนะนำโดยระบบ Adaptive</span>
+      </div>
+
+      <ng-container [ngSwitch]="nextStep().key">
+        <ng-container *ngSwitchCase="'PRETEST'">
+          <h1 class="hero-title">สวัสดี, {{ getDisplayName() }} — เริ่มจากแบบทดสอบก่อนเรียน</h1>
+          <p class="hero-sub">ทำ Pre-test เพื่อให้ระบบประเมินระดับความรู้ทั้ง 4 บท หากบทใดได้ต่ำกว่า 80% ระบบจะแนะนำให้เริ่มเรียนบทนั้นตามลำดับ</p>
+        </ng-container>
+        <ng-container *ngSwitchCase="'FINAL'">
+          <h1 class="hero-title">เรียนครบทุกบทแล้ว — ทำแบบทดสอบหลังเรียน (Post-test)</h1>
+          <p class="hero-sub">ข้อสอบ 40 ข้อ บทละ 10 ข้อ โครงสร้างเดียวกับ Pre-test เพื่อเปรียบเทียบผลก่อนและหลังเรียน<span *ngIf="data().scores?.pretest"> · ผล Pre-test ของคุณ {{ data().scores.pretest.score_percentage }}%</span></p>
+        </ng-container>
+        <ng-container *ngSwitchCase="'DONE'">
+          <h1 class="hero-title">ยอดเยี่ยม! คุณเรียนครบทุกบทแล้ว</h1>
+          <p class="hero-sub">ฝึกทำโจทย์เพิ่มเติมในคลังโจทย์เพื่อรักษาระดับความรู้แต่ละหัวข้อ</p>
+        </ng-container>
+        <ng-container *ngSwitchDefault>
+          <h1 class="hero-title">
+            {{ nextStep().key === 'POSTTEST' ? 'แบบทดสอบท้ายบท (Quiz) ' : (nextStep().key === 'EXERCISE' ? 'แบบฝึกหัด' : 'อ่านเนื้อหา') }}บทที่ {{ currentLesson()?.order_index }} — {{ currentLesson()?.title | chapterTitle }}
+          </h1>
+          <p class="hero-sub">
+            <span *ngIf="data().scores?.pretest">ผล Pre-test {{ data().scores.pretest.score_percentage }}% · </span>{{ pathNote() }}
+          </p>
+        </ng-container>
+      </ng-container>
+
+      <div class="v5-stepper">
+        <span class="st" [ngClass]="stepState('PRE')"><i *ngIf="stepState('PRE') === 'done'" class="fa-solid fa-check"></i>ก่อนเรียน</span>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span class="st" [ngClass]="stepState('READ')"><i *ngIf="stepState('READ') === 'done'" class="fa-solid fa-check"></i>อ่านเนื้อหา</span>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span class="st" [ngClass]="stepState('EX')"><i *ngIf="stepState('EX') === 'done'" class="fa-solid fa-check"></i>แบบฝึกหัด</span>
+        <i class="fa-solid fa-chevron-right sep"></i>
+        <span class="st" [ngClass]="stepState('POST')"><i *ngIf="stepState('POST') === 'done'" class="fa-solid fa-check"></i>หลังเรียน</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a [routerLink]="nextStep().link" class="btn btn-primary px-4 py-2">
+        <i class="fa-solid {{ nextStep().icon }} me-2"></i>{{ nextStep().label }}
+      </a>
+      <a *ngIf="currentLesson() && nextStep().key !== 'READ'" [routerLink]="['/app/lessons', currentLesson()!.id]" class="btn btn-outline-secondary px-4 py-2">ทบทวนเนื้อหา</a>
+    </div>
+  </section>
+
+  <!-- ═══ KPI ═══ -->
+  <div class="dash-kpis">
+    <div class="cb-card v5-kpi v5-up d1">
+      <div class="top"><span class="lb">ความคืบหน้า</span><span class="kpi-icon-circle icon-blue"><i class="fa-solid fa-chart-simple"></i></span></div>
+      <div class="fig">{{ data().summary.overallProgressPercent }}%</div>
+      <div class="v5-bar"><i [style.width.%]="data().summary.overallProgressPercent"></i></div>
+    </div>
+    <div class="cb-card v5-kpi v5-up d2">
+      <div class="top"><span class="lb">บทเรียนที่ปลดล็อก</span><span class="kpi-icon-circle icon-amber"><i class="fa-solid fa-book-open"></i></span></div>
+      <div class="fig">{{ data().summary.unlockedCount + data().summary.completedCount }} / {{ data().summary.totalLessons }}</div>
+      <div class="nt">เรียนจบแล้ว {{ data().summary.completedCount }} บท</div>
+    </div>
+    <div class="cb-card v5-kpi v5-up d3">
+      <div class="top"><span class="lb">คะแนน Pre-test ล่าสุด</span><span class="kpi-icon-circle icon-green"><i class="fa-regular fa-circle-check"></i></span></div>
+      <div class="fig">{{ data().scores?.pretest ? data().scores.pretest.score_percentage + '%' : '–' }}</div>
+      <div class="nt">{{ data().scores?.pretest ? 'ทำเมื่อ ' + thaiDate(data().scores.pretest.test_date) : 'ยังไม่ทำ' }}</div>
+    </div>
+    <div class="cb-card v5-kpi v5-up d4">
+      <div class="top"><span class="lb">หัวข้อที่ควรทบทวน</span><span class="kpi-icon-circle icon-blue"><i class="fa-solid fa-rotate"></i></span></div>
+      <div class="fig">{{ data().reviewRecommendations?.length || 0 }}</div>
+      <div class="nt">{{ data().hasData ? 'ผ่านเกณฑ์แล้ว ' + (data().knowledge?.masteredTopics?.length || 0) + ' หัวข้อ' : 'ยังไม่ประเมิน' }}</div>
+    </div>
+  </div>
+
+  <div class="dash-cols">
+    <!-- ═══ Left: all lessons ═══ -->
+    <div class="cb-card dash-panel">
+      <div class="d-flex justify-content-between align-items-start mb-1">
+        <div>
+          <h3 class="v5-h3">บทเรียนทั้งหมด</h3>
+          <div class="v5-cap">ภาพรวมลำดับการเรียนตามแผน Adaptive</div>
+        </div>
+        <span class="pretest-pill pill-blue">{{ lessons().length }} บทเรียน</span>
+      </div>
+
+      <div class="panel-body lsn-list">
+        <div *ngFor="let lesson of lessons()" class="lsn"
+             [class.done]="lesson.status === 'COMPLETED'"
+             [class.cur]="lesson.id === currentLesson()?.id">
+          <span class="no">
+            <i *ngIf="lesson.status === 'COMPLETED'" class="fa-solid fa-check"></i>
+            <ng-container *ngIf="lesson.status !== 'COMPLETED'">{{ lesson.order_index }}</ng-container>
+          </span>
+          <div class="mid">
+            <h4>บทที่ {{ lesson.order_index }} {{ lesson.title | chapterTitle }}</h4>
+            <p>{{ dotJoin(lesson.subtitle || lesson.description) }}</p>
+            <ng-container *ngIf="lesson.id === currentLesson()?.id && nextStep().key !== 'PRETEST'">
+              <div class="pg"><span>ความคืบหน้า <b>{{ lesson.progress_percent || 0 }}%</b></span><span class="faint">{{ stepNote() }}</span></div>
+              <div class="v5-bar thin"><i [style.width.%]="lesson.progress_percent || 0"></i></div>
+            </ng-container>
+          </div>
+          <div class="end">
+            <ng-container *ngIf="lesson.status === 'COMPLETED'">
+              <span class="pretest-pill pill-green">เรียนจบแล้ว</span>
+              <a [routerLink]="['/app/lessons', lesson.id]" class="btn btn-outline-secondary btn-sm">ทบทวน</a>
+            </ng-container>
+            <span *ngIf="lesson.id === currentLesson()?.id && nextStep().key === 'PRETEST'" class="pretest-pill pill-line"><i class="fa-solid fa-lock"></i>รอทำ Pre-test</span>
+            <span *ngIf="lesson.id === currentLesson()?.id && nextStep().key !== 'PRETEST'" class="pretest-pill pill-blue"><i class="fa-solid fa-circle" style="font-size:7px;"></i>กำลังเรียน</span>
+            <ng-container *ngIf="lesson.status !== 'LOCKED' && lesson.status !== 'COMPLETED' && lesson.id !== currentLesson()?.id">
+              <span class="pretest-pill pill-blue">ปลดล็อกแล้ว</span>
+              <a [routerLink]="['/app/lessons', lesson.id]" class="btn btn-outline-secondary btn-sm">เรียนต่อ</a>
+            </ng-container>
+            <span *ngIf="lesson.status === 'LOCKED'" class="pretest-pill pill-line"><i class="fa-solid fa-lock"></i>ล็อกอยู่</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Right: knowledge by topic ═══ -->
+    <div class="cb-card dash-panel">
+      <div class="d-flex justify-content-between align-items-start">
+        <h3 class="v5-h3">ระดับความรู้รายหัวข้อ</h3>
+        <a routerLink="/app/knowledge" class="pretest-pill pill-blue text-decoration-none">รายละเอียด</a>
+      </div>
+      <div class="v5-cap mb-2">ประเมินจากการทำแบบฝึกหัดและแบบทดสอบ · {{ data().knowledge?.all?.length || 0 }} หัวข้อใน {{ lessons().length }} บทเรียน</div>
+
+      <div *ngIf="lessons().length" class="dash-tabs mb-2">
+        <button *ngFor="let l of lessons()" type="button" [class.on]="l.id === knowledgeLessonId()" (click)="pickedLessonId.set(l.id)">บท {{ l.order_index }}</button>
+      </div>
+
+      <div *ngIf="knowledgeLesson()" class="klesson">
+        <div class="min-w-0">
+          <div class="fw-bold text-dark small text-truncate">บทที่ {{ knowledgeLesson().order_index }} {{ knowledgeLesson().title | chapterTitle }}</div>
+          <div class="v5-cap">{{ knowledgeLesson().subtitle }}</div>
+        </div>
+        <span class="pretest-pill" [ngClass]="knowledgeLessonAvg() === null ? 'pill-gray' : (knowledgeLessonAvg()! >= 50 ? 'pill-green' : 'pill-amber')">
+          {{ knowledgeLessonAvg() === null ? 'ยังไม่มีข้อมูล' : knowledgeLessonAvg() + '%' }}
+        </span>
+      </div>
+
+      <div class="panel-body ktags">
+        <div *ngIf="!knowledgeForLesson().length" class="text-muted small text-center py-3">ยังไม่มีข้อมูล</div>
+        <div *ngFor="let k of knowledgeForLesson()" class="ktag">
+          <div class="d-flex justify-content-between gap-2 small mb-1">
+            <span class="text-dark fw-semibold">{{ k.tag_name }}</span>
+            <span class="text-muted text-nowrap">{{ k.knowledge_level === null ? 'ยังไม่มีข้อมูล' : k.knowledge_level + '%' }}</span>
+          </div>
+          <div class="v5-bar thin" [ngClass]="levelClass(k.knowledge_level)"><i [style.width.%]="k.knowledge_level || 0"></i></div>
+        </div>
+      </div>
+
+      <div class="klegend">
+        <span><i class="ok"></i>ผ่านเกณฑ์ (≥ 50%)</span>
+        <span><i class="am"></i>ควรทบทวน (&lt; 50%)</span>
+        <span><i class="na"></i>ยังไม่มีข้อมูล</span>
+      </div>
+    </div>
+  </div>
+</div>

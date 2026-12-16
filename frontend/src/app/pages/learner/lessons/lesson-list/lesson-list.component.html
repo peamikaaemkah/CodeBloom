@@ -1,0 +1,66 @@
+<div class="mx-auto" style="max-width: 880px;">
+  <div class="v5-ph">
+    <h1>เลือกบทเรียนที่ต้องการศึกษา</h1>
+    <p style="color:#EA580C;">คลิกที่หัวข้อบทเรียนเพื่อเข้าสู่เนื้อหา</p>
+  </div>
+
+  <!-- Search & chapter chips -->
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <div class="position-relative flex-grow-1" style="min-width: 240px;">
+      <i class="fa-solid fa-magnifying-glass position-absolute text-muted" style="left:14px;top:50%;transform:translateY(-50%);font-size:13px;"></i>
+      <input type="text"
+             [ngModel]="searchQuery()"
+             (ngModelChange)="searchQuery.set($event)"
+             class="form-control"
+             style="padding-left:38px;"
+             placeholder="ค้นหาเนื้อหา...">
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" (click)="selectedChapter.set('ALL')" class="v5-chp nc" [class.on]="selectedChapter() === 'ALL'">ทั้งหมด</button>
+      <button *ngFor="let l of lessons()" type="button" (click)="selectedChapter.set(l.order_index)" class="v5-chp nc" [class.on]="selectedChapter() === l.order_index">
+        บทที่ {{ l.order_index }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-5">
+    <div class="spinner-border"></div>
+  </div>
+
+  <!-- Chapter cards -->
+  <div class="d-flex flex-column gap-3" *ngIf="!loading()">
+    <div *ngFor="let lesson of filteredLessons()" class="cb-card lift ll-card" [class.ll-locked]="lesson.status === 'LOCKED'">
+      <a class="ll-head" [routerLink]="lesson.status !== 'LOCKED' ? ['/app/lessons', lesson.id] : null">
+        <span class="step-badge ll-num"
+              [class.locked]="lesson.status === 'LOCKED'"
+              [class.completed]="lesson.status === 'COMPLETED'">
+          <i *ngIf="lesson.status === 'COMPLETED'" class="fa-solid fa-check"></i>
+          <i *ngIf="lesson.status === 'LOCKED'" class="fa-solid fa-lock" style="font-size:12px;"></i>
+          <span *ngIf="lesson.status !== 'COMPLETED' && lesson.status !== 'LOCKED'">{{ lesson.order_index }}</span>
+        </span>
+        <span class="flex-grow-1 min-w-0">
+          <span class="ll-title">บทที่ {{ lesson.order_index }} {{ lesson.title | chapterTitle }}</span>
+          <span class="ll-sub">{{ lesson.subtitle }}</span>
+        </span>
+        <span *ngIf="lesson.status === 'COMPLETED'" class="pretest-pill pill-green">เรียนจบแล้ว</span>
+        <span *ngIf="lesson.status === 'LOCKED'" class="pretest-pill pill-line"><i class="fa-solid fa-lock"></i>ล็อกอยู่</span>
+        <span *ngIf="lesson.status !== 'LOCKED' && lesson.status !== 'COMPLETED'" class="pretest-pill pill-blue">พร้อมเรียน ({{ lesson.filteredSubs?.length || 0 }} หัวข้อย่อย)</span>
+        <span *ngIf="lesson.status === 'COMPLETED' || lesson.status === 'LOCKED'" class="pretest-pill pill-gray">{{ lesson.filteredSubs?.length || 0 }} หัวข้อย่อย</span>
+        <i class="fa-solid fa-chevron-right text-muted" style="font-size:12px;"></i>
+      </a>
+
+      <div *ngIf="lesson.filteredSubs?.length" class="ll-subs">
+        <a *ngFor="let sub of lesson.filteredSubs" class="ll-subrow"
+           [routerLink]="lesson.status !== 'LOCKED' ? ['/app/lessons', lesson.id] : null">
+          <span class="ll-dot" [class.ok]="sub.completed"><i class="fa-solid" [ngClass]="sub.completed ? 'fa-check' : 'fa-book-open'"></i></span>
+          <span class="flex-grow-1 min-w-0">
+            <span class="d-block fw-semibold text-dark">{{ sub.title }}</span>
+            <span class="d-block v5-cap text-truncate">{{ sub.summary }}</span>
+          </span>
+          <span class="v5-cap d-none d-sm-inline">{{ sub.type }} · {{ sub.duration }}</span>
+          <span *ngIf="sub.completed" class="pretest-pill pill-green">อ่านแล้ว</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+/* Lesson library — Design v5 */
+.ll-card { overflow: hidden; }
+.ll-head { display: flex; align-items: center; gap: 16px; padding: 22px 24px; text-decoration: none; color: inherit; }
+.ll-num { width: 36px !important; height: 36px !important; font-size: 15px !important; }
+.ll-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 16.5px; color: var(--ink); }
+.ll-sub { display: block; font-size: 13.5px; color: var(--t3); margin-top: 2px; }
+.ll-locked .ll-head { cursor: default; }
+.ll-locked .ll-title { color: var(--t2); }
+.ll-subs { border-top: 1px solid var(--line-2); padding: 8px 12px 12px 64px; }
+.ll-subrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; text-decoration: none; font-size: 14px; transition: background .2s; }
+.ll-subrow:hover { background: var(--blue-f); }
+.ll-dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--blue-0); color: var(--blue); flex-shrink: 0; }
+.ll-dot.ok { background: var(--ok-1); color: var(--ok); }
+@media (max-width: 575.98px) { .ll-subs { padding-left: 12px; } .ll-head { flex-wrap: wrap; } }

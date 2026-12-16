@@ -1,0 +1,91 @@
+{
+  "hash": "0a2d2810",
+  "configHash": "9070c07c",
+  "lockfileHash": "7d1756d0",
+  "browserHash": "9fb3f78e",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "9766c100",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "eb1e4457",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "8e343326",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "ddee09ae",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "e66e3c5e",
+      "needsInterop": false
+    },
+    "@angular/platform-browser/animations/async": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/animations-async.mjs",
+      "file": "@angular_platform-browser_animations_async.js",
+      "fileHash": "8f17dbc1",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "80e087fc",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "ad87af64",
+      "needsInterop": false
+    },
+    "@angular/core/rxjs-interop": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/rxjs-interop.mjs",
+      "file": "@angular_core_rxjs-interop.js",
+      "fileHash": "83626404",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "browser-4XEWU65H": {
+      "file": "browser-4XEWU65H.js"
+    },
+    "chunk-YI4HXWHR": {
+      "file": "chunk-YI4HXWHR.js"
+    },
+    "chunk-IWW4NB65": {
+      "file": "chunk-IWW4NB65.js"
+    },
+    "chunk-6NZJ2FXW": {
+      "file": "chunk-6NZJ2FXW.js"
+    },
+    "chunk-XHVVEKQY": {
+      "file": "chunk-XHVVEKQY.js"
+    },
+    "chunk-MLAAZ4ZW": {
+      "file": "chunk-MLAAZ4ZW.js"
+    },
+    "chunk-SEH32SV4": {
+      "file": "chunk-SEH32SV4.js"
+    },
+    "chunk-R5PGX44Z": {
+      "file": "chunk-R5PGX44Z.js"
+    },
+    "chunk-GUMF56IT": {
+      "file": "chunk-GUMF56IT.js"
+    }
+  }
+}
