@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/learner/lessons/lesson-detail/lesson-detail.component.css"],
+  "sourcesContent": [".lesson-body-text {\n  white-space: pre-line;\n  line-height: 1.75;\n}\n"],
+  "mappings": ";AAAA,CAAC;AACC,eAAa;AACb,eAAa;AACf;",
+  "names": []
+}

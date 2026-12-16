@@ -1,0 +1,661 @@
+{
+  "_comment": "Content seeded by prisma/seed.js. Generated from codebloom_db_v2 on 2026-12-13 after the 18-table migration. Questions are matched by legacyQuestionId, lessons by orderIndex, tags by tagName. Updated 2026-12-16 to the real curriculum (4 chapters, 17 tags).",
+  "lessons": [
+    {
+      "orderIndex": 1,
+      "lessonName": "บทที่ 1 แนวคิดพื้นฐานของการเขียนโปรแกรมเชิงวัตถุ",
+      "description": null,
+      "subLessons": []
+    },
+    {
+      "orderIndex": 2,
+      "lessonName": "บทที่ 2 การใช้งานตัวแปรและชนิดข้อมูล",
+      "description": null,
+      "subLessons": []
+    },
+    {
+      "orderIndex": 3,
+      "lessonName": "บทที่ 3 การควบคุมทิศทางโปรแกรม",
+      "description": null,
+      "subLessons": []
+    },
+    {
+      "orderIndex": 4,
+      "lessonName": "บทที่ 4 การประยุกต์ใช้แนวคิดการเขียนโปรแกรมเชิงวัตถุ (OOP)",
+      "description": null,
+      "subLessons": []
+    }
+  ],
+  "tags": [
+    {
+      "tagName": "พื้นฐานและโครงสร้าง OOP",
+      "lessonOrderIndex": 1
+    },
+    {
+      "tagName": "หลักการสำคัญของ OOP",
+      "lessonOrderIndex": 1
+    },
+    {
+      "tagName": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+      "lessonOrderIndex": 1
+    },
+    {
+      "tagName": "พื้นฐานตัวแปรและชนิดข้อมูล",
+      "lessonOrderIndex": 2
+    },
+    {
+      "tagName": "การประกาศ กำหนดค่า และใช้งานตัวแปร",
+      "lessonOrderIndex": 2
+    },
+    {
+      "tagName": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+      "lessonOrderIndex": 2
+    },
+    {
+      "tagName": "การแปลงชนิดข้อมูล",
+      "lessonOrderIndex": 2
+    },
+    {
+      "tagName": "โครงสร้างเงื่อนไข (if, if-else, switch)",
+      "lessonOrderIndex": 3
+    },
+    {
+      "tagName": "การวนซ้ำ (Loop: for, while, do-while)",
+      "lessonOrderIndex": 3
+    },
+    {
+      "tagName": "คำสั่งควบคุมการทำงาน (break, continue)",
+      "lessonOrderIndex": 3
+    },
+    {
+      "tagName": "ความหมายและการใช้งานอาเรย์ (Array)",
+      "lessonOrderIndex": 3
+    },
+    {
+      "tagName": "การใช้อาเรย์ร่วมกับโครงสร้างควบคุม (เช่น loop เพื่อเข้าถึงข้อมูล)",
+      "lessonOrderIndex": 3
+    },
+    {
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "lessonOrderIndex": 4
+    },
+    {
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "lessonOrderIndex": 4
+    },
+    {
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "lessonOrderIndex": 4
+    },
+    {
+      "tagName": "พหุรูป (Polymorphism)",
+      "lessonOrderIndex": 4
+    },
+    {
+      "tagName": "การนามธรรม (Abstraction)",
+      "lessonOrderIndex": 4
+    }
+  ],
+  "questions": [
+    {
+      "legacyQuestionId": 1,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "MEDIUM",
+      "questionText": "Access Modifier ใดใช้ซ่อนตัวแปรไม่ให้คลาสอื่นเข้าถึงได้โดยตรง?",
+      "choices": [
+        "private",
+        "public",
+        "protected",
+        "static"
+      ],
+      "answer": "A",
+      "explanation": "private จำกัดการเข้าถึงเฉพาะภายในคลาสเดียวกันเท่านั้น"
+    },
+    {
+      "legacyQuestionId": 2,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "EASY",
+      "questionText": "เมธอดที่ใช้สำหรับอ่านค่าจากตัวแปรที่เป็น private เรียกว่าอะไร?",
+      "choices": [
+        "Constructor",
+        "Getter Method",
+        "Setter Method",
+        "Main Method"
+      ],
+      "answer": "B",
+      "explanation": "Getter ใช้คืนค่าตัวแปรส่วนตัวออกสู่ภายนอกอย่างปลอดภัย"
+    },
+    {
+      "legacyQuestionId": 3,
+      "tagName": "พื้นฐานและโครงสร้าง OOP",
+      "level": "EASY",
+      "questionText": "ข้อใดอธิบายแนวคิดของการเขียนโปรแกรมเชิงวัตถุ (OOP) ได้ครบถ้วนมากที่สุด?",
+      "choices": [
+        "การใช้ฟังก์ชันเป็นหน่วยหลัก",
+        "การเขียนโปรแกรมตามลำดับคำสั่ง",
+        "การจัดโปรแกรมเป็นวัตถุที่รวมข้อมูลและพฤติกรรม",
+        "การใช้ตัวแปรร่วมกันทั้งโปรแกรม"
+      ],
+      "answer": "C",
+      "explanation": "OOP เน้นการรวมข้อมูล (Attribute) และพฤติกรรม (Method) ไว้ใน Object"
+    },
+    {
+      "legacyQuestionId": 4,
+      "tagName": "พื้นฐานและโครงสร้าง OOP",
+      "level": "EASY",
+      "questionText": "Class ใน OOP มีบทบาทสำคัญอย่างไร?",
+      "choices": [
+        "ตัวแปรแบบชั่วคราว",
+        "ฟังก์ชันหลักของโปรแกรม",
+        "ค่าคงที่ในหน่วยความจำ",
+        "แบบแผน (Blueprint) สำหรับสร้างวัตถุ"
+      ],
+      "answer": "D",
+      "explanation": "Class คือพิมพ์เขียวสำหรับสร้าง Object"
+    },
+    {
+      "legacyQuestionId": 5,
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "level": "MEDIUM",
+      "questionText": "เมื่อรัน Car c1 = new Car(); Car c2 = new Car(); จะเกิดอะไรขึ้นในหน่วยความจำ?",
+      "choices": [
+        "มี 2 Object แยกกันในหน่วยความจำ",
+        "มี Object เดียวเพราะใช้ Class เดียวกัน",
+        "ไม่มี Object ถูกสร้าง",
+        "เกิด Compile Error"
+      ],
+      "answer": "A",
+      "explanation": "คำสั่ง new แต่ละครั้งจะสร้าง Object ใหม่แยกกัน"
+    },
+    {
+      "legacyQuestionId": 6,
+      "tagName": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+      "level": "EASY",
+      "questionText": "Access Modifier ใดที่จำกัดสิทธิ์ให้เข้าถึงได้เฉพาะภายในคลาสเดียวกันเท่านั้น?",
+      "choices": [
+        "public",
+        "private",
+        "protected",
+        "default"
+      ],
+      "answer": "B",
+      "explanation": "private อนุญาตให้เข้าถึงได้เฉพาะภายในคลาสที่ประกาศเท่านั้น"
+    },
+    {
+      "legacyQuestionId": 7,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "MEDIUM",
+      "questionText": "หากต้องการให้ Attribute อ่านค่าได้อย่างเดียว (Read-Only) จากภายนอกคลาส ควรออกแบบอย่างไร?",
+      "choices": [
+        "ประกาศ private และสร้างเฉพาะ Setter",
+        "ประกาศ public และสร้างทั้ง Getter/Setter",
+        "ประกาศ private และสร้างเฉพาะ Getter โดยไม่มี Setter",
+        "ประกาศ protected"
+      ],
+      "answer": "C",
+      "explanation": "การมีเฉพาะ Getter ทำให้ภายนอกอ่านค่าได้แต่แก้ไขไม่ได้"
+    },
+    {
+      "legacyQuestionId": 8,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "EASY",
+      "questionText": "คีย์เวิร์ดใดใน Java ที่ใช้สำหรับการสืบทอดคุณสมบัติจาก Superclass ไปยัง Subclass?",
+      "choices": [
+        "implements",
+        "super",
+        "inherits",
+        "extends"
+      ],
+      "answer": "D",
+      "explanation": "คลาสลูกใช้คีย์เวิร์ด extends เพื่อสืบทอดจากคลาสแม่"
+    },
+    {
+      "legacyQuestionId": 9,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "MEDIUM",
+      "questionText": "คำสั่ง super() ภายใน Constructor ของ Subclass มีหน้าที่อะไร?",
+      "choices": [
+        "เรียก Constructor ของ Superclass",
+        "สร้าง Object คลาสลูกซ้ำ",
+        "ยกเลิกการสืบทอด",
+        "เรียกเมธอด main()"
+      ],
+      "answer": "A",
+      "explanation": "super() ใช้เรียก Constructor ของคลาสแม่เพื่อกำหนดค่าเริ่มต้น"
+    },
+    {
+      "legacyQuestionId": 10,
+      "tagName": "การนามธรรม (Abstraction)",
+      "level": "EASY",
+      "questionText": "คีย์เวิร์ดใดใช้เมื่อคลาสต้องการนำ Interface ไปใช้งานจริง?",
+      "choices": [
+        "extends",
+        "implements",
+        "uses",
+        "abstract"
+      ],
+      "answer": "B",
+      "explanation": "คลาสใช้คีย์เวิร์ด implements เพื่อผูกสัญญากับ Interface"
+    },
+    {
+      "legacyQuestionId": 11,
+      "tagName": "การนามธรรม (Abstraction)",
+      "level": "MEDIUM",
+      "questionText": "ข้อใดกล่าวถูกต้องเกี่ยวกับ Abstract Class ในภาษา Java?",
+      "choices": [
+        "ห้ามมี Constructor",
+        "ห้ามมีเมธอดที่มีโค้ดการทำงาน",
+        "ไม่สามารถสร้าง Object โดยตรงด้วยคำสั่ง new ได้",
+        "คลาสลูกไม่ต้องเขียนโค้ดให้ Abstract Method"
+      ],
+      "answer": "C",
+      "explanation": "Abstract Class ต้องให้ Subclass สืบทอดก่อนจึงจะสร้าง Object ได้"
+    },
+    {
+      "legacyQuestionId": 12,
+      "tagName": "พื้นฐานและโครงสร้าง OOP",
+      "level": "EASY",
+      "questionText": "ข้อใดอธิบายแนวคิดของการเขียนโปรแกรมเชิงวัตถุ (OOP) ได้ครบถ้วนที่สุด?",
+      "choices": [
+        "การใช้ตัวแปร Global ร่วมกันทั้งโปรแกรม",
+        "การเขียนโปรแกรมตามลำดับคำสั่งจากบนลงล่างเท่านั้น",
+        "การใช้ฟังก์ชันอิสระเป็นหน่วยหลักโดยไม่สนใจข้อมูล",
+        "การจัดโปรแกรมเป็นวัตถุที่รวมข้อมูลและพฤติกรรมเข้าด้วยกัน"
+      ],
+      "answer": "D",
+      "explanation": "OOP เน้นการรวมข้อมูล (Attribute) และพฤติกรรม (Method) ไว้ในวัตถุ (Object)"
+    },
+    {
+      "legacyQuestionId": 13,
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "level": "EASY",
+      "questionText": "ในภาษา Java คำสั่งใดใช้สำหรับสร้าง Object (Instance) จาก Class?",
+      "choices": [
+        "new",
+        "class",
+        "void",
+        "import"
+      ],
+      "answer": "A",
+      "explanation": "คีย์เวิร์ด new ใช้จองหน่วยความจำและสร้าง Object ใหม่จาก Class"
+    },
+    {
+      "legacyQuestionId": 14,
+      "tagName": "พื้นฐานและโครงสร้าง OOP",
+      "level": "EASY",
+      "questionText": "\"Class\" ในแนวคิด OOP เปรียบได้กับสิ่งใด?",
+      "choices": [
+        "ตัวแปรที่ใช้เก็บตัวเลขชั่วคราว",
+        "แบบพิมพ์เขียว (Blueprint) สำหรับสร้างวัตถุ",
+        "เมธอดหลักสำหรับเริ่มรันโปรแกรม",
+        "ไฟล์ฐานข้อมูลสำหรับจัดเก็บตาราง"
+      ],
+      "answer": "B",
+      "explanation": "Class คือแม่แบบที่กำหนดโครงสร้าง Attribute และ Method ของ Object"
+    },
+    {
+      "legacyQuestionId": 15,
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "level": "MEDIUM",
+      "questionText": "หากสร้าง Object ด้วยคำสั่ง Car c1 = new Car(); และ Car c2 = new Car(); จะเกิดผลอย่างไรในหน่วยความจำ?",
+      "choices": [
+        "เกิด Compile Error เพราะสร้างซ้ำไม่ได้",
+        "เกิด Object เพียงตัวเดียวเพราะใช้ Class เดียวกัน",
+        "เกิด Object 2 ตัวแยกกันในหน่วยความจำ",
+        "c1 และ c2 ชี้ไปยังข้อมูลชุดเดียวกันเสมอ"
+      ],
+      "answer": "C",
+      "explanation": "คำสั่ง new แต่ละครั้งจะสร้าง Object ใหม่แยกอิสระจากกันใน Heap"
+    },
+    {
+      "legacyQuestionId": 16,
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "level": "MEDIUM",
+      "questionText": "เมธอดพิเศษที่ถูกเรียกทำงานอัตโนมัติทันทีเมื่อมีการสร้าง Object ด้วยคำสั่ง new เรียกว่าอะไร?",
+      "choices": [
+        "Static Method",
+        "Destructor",
+        "Getter",
+        "Constructor"
+      ],
+      "answer": "D",
+      "explanation": "Constructor มีชื่อเดียวกับ Class และทำงานอัตโนมัติเพื่อกำหนดค่าเริ่มต้นให้ Object"
+    },
+    {
+      "legacyQuestionId": 17,
+      "tagName": "คลาสและอ็อบเจกต์ (Class and Object)",
+      "level": "MEDIUM",
+      "questionText": "ข้อใดตั้งชื่อ Class ตามมาตรฐาน Java Naming Convention ได้ถูกต้องที่สุด?",
+      "choices": [
+        "StudentProfile",
+        "student_profile",
+        "myClass1",
+        "calculateSum"
+      ],
+      "answer": "A",
+      "explanation": "ชื่อ Class ใน Java นิยมใช้ PascalCase (ขึ้นต้นด้วยตัวพิมพ์ใหญ่ทุกคำ)"
+    },
+    {
+      "legacyQuestionId": 18,
+      "tagName": "การเปรียบเทียบและประยุกต์ใช้ OOP",
+      "level": "HARD",
+      "questionText": "การเขียนโปรแกรมแบบ Procedural แตกต่างจาก OOP อย่างไรในเชิงโครงสร้าง?",
+      "choices": [
+        "Procedural ใช้ Class ได้หลายไฟล์ ส่วน OOP ใช้ได้เพียงไฟล์เดียว",
+        "Procedural เน้นขั้นตอนการทำงานของฟังก์ชัน ส่วน OOP เน้นวัตถุที่รวมข้อมูลและพฤติกรรม",
+        "OOP ไม่สามารถใช้เงื่อนไข if-else และ loop ได้",
+        "Procedural ทำงานได้เฉพาะบนเว็บเบราว์เซอร์เท่านั้น"
+      ],
+      "answer": "B",
+      "explanation": "Procedural แยกข้อมูลออกจากฟังก์ชัน แต่ OOP ผูกข้อมูลและพฤติกรรมไว้ใน Object"
+    },
+    {
+      "legacyQuestionId": 19,
+      "tagName": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+      "level": "EASY",
+      "questionText": "Access Modifier ใดที่อนุญาตให้เข้าถึงได้เฉพาะภายใน Class ที่ประกาศเท่านั้น?",
+      "choices": [
+        "protected",
+        "public",
+        "private",
+        "default"
+      ],
+      "answer": "C",
+      "explanation": "private จำกัดสิทธิ์การเข้าถึงไว้เฉพาะภายในคลาสเดียวกันเท่านั้น"
+    },
+    {
+      "legacyQuestionId": 20,
+      "tagName": "หลักการสำคัญของ OOP",
+      "level": "EASY",
+      "questionText": "ประโยชน์หลักของหลักการ Encapsulation (การห่อหุ้มข้อมูล) คืออะไร?",
+      "choices": [
+        "ทำให้ตัวแปรทุกตัวเป็นค่าคงที่เปลี่ยนแปลงไม่ได้",
+        "ทำให้โปรแกรมไม่ต้องใช้ Constructor",
+        "ลดจำนวนบรรทัดโค้ดให้เหลือเพียง 1 เมธอด",
+        "ป้องกันข้อมูลภายในไม่ให้ถูกแก้ไขโดยตรงจากภายนอกโดยไม่ผ่านการตรวจสอบ"
+      ],
+      "answer": "D",
+      "explanation": "Encapsulation ช่วยซ่อนรายละเอียดและควบคุมการเข้าถึงข้อมูลผ่าน Getter/Setter"
+    },
+    {
+      "legacyQuestionId": 21,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "EASY",
+      "questionText": "หากต้องการให้ภายนอกคลาสสามารถแก้ไขค่าตัวแปร private ได้อย่างมีเงื่อนไขตรวจสอบ ควรสร้างเมธอดใด?",
+      "choices": [
+        "Setter Method",
+        "Getter Method",
+        "Main Method",
+        "Final Method"
+      ],
+      "answer": "A",
+      "explanation": "Setter ใช้รับค่าใหม่และตรวจสอบความถูกต้อง (Validation) ก่อนบันทึกลง Attribute"
+    },
+    {
+      "legacyQuestionId": 22,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "MEDIUM",
+      "questionText": "หากต้องการออกแบบ Attribute ให้สามารถอ่านได้อย่างเดียว (Read-Only) จากภายนอกคลาส ควรทำอย่างไร?",
+      "choices": [
+        "ประกาศเป็น public และสร้างทั้ง Getter และ Setter",
+        "ประกาศเป็น private และสร้างเฉพาะ Getter โดยไม่มี Setter",
+        "ประกาศเป็น private และสร้างเฉพาะ Setter",
+        "ประกาศเป็น protected โดยไม่ต้องมีเมธอดใดๆ"
+      ],
+      "answer": "B",
+      "explanation": "การมีเฉพาะ Getter ทำให้ภายนอกอ่านค่าได้แต่ไม่สามารถแก้ไขค่าได้"
+    },
+    {
+      "legacyQuestionId": 23,
+      "tagName": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+      "level": "MEDIUM",
+      "questionText": "Access Modifier ใดที่อนุญาตให้ Class ลูก (Subclass) ในต่าง Package สามารถเข้าถึงได้?",
+      "choices": [
+        "package-private (default)",
+        "private",
+        "protected",
+        "local"
+      ],
+      "answer": "C",
+      "explanation": "protected เปิดสิทธิ์ให้ Package เดียวกันและ Subclass แม้จะอยู่คนละ Package"
+    },
+    {
+      "legacyQuestionId": 24,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "MEDIUM",
+      "questionText": "คีย์เวิร์ด `this` ภายในเมธอด Setter เช่น `this.age = age;` ใช้เพื่อวัตถุประสงค์ใด?",
+      "choices": [
+        "ลบค่าตัวแปรในหน่วยความจำ",
+        "อ้างอิงถึง Class แม่ (Superclass)",
+        "สร้าง Object ตัวใหม่ขึ้นมาทันที",
+        "อ้างอิงถึง Attribute ของ Object ปัจจุบัน เพื่อแยกจาก Parameter ที่ชื่อเหมือนกัน"
+      ],
+      "answer": "D",
+      "explanation": "this.age หมายถึงตัวแปรสมาชิกของ Object ส่วน age หมายถึงพารามิเตอร์ที่รับเข้ามา"
+    },
+    {
+      "legacyQuestionId": 25,
+      "tagName": "การตรวจสอบและควบคุมการเข้าถึงตัวแปร",
+      "level": "HARD",
+      "questionText": "หากไม่ระบุ Access Modifier หน้าตัวแปรหรือเมธอดใน Java จะได้สิทธิ์การเข้าถึงระดับใด?",
+      "choices": [
+        "Default (Package-Private) เข้าถึงได้เฉพาะภายใน Package เดียวกัน",
+        "Public เข้าถึงได้จากทุกที่",
+        "Private เข้าถึงได้เฉพาะคลาสเดียวกัน",
+        "Protected เข้าถึงได้จากทุก Subclass"
+      ],
+      "answer": "A",
+      "explanation": "หากไม่ใส่ modifier จะเป็นระดับ package-private โดยอัตโนมัติ"
+    },
+    {
+      "legacyQuestionId": 26,
+      "tagName": "การห่อหุ้มข้อมูล (Encapsulation)",
+      "level": "HARD",
+      "questionText": "ในคลาส BankAccount เหตุใดเมธอด deposit(double amount) จึงควรตรวจสอบ `if (amount > 0)`?",
+      "choices": [
+        "เพื่อบังคับให้ยอดเงินเป็น 0 เสมอ",
+        "เพื่อรักษาความถูกต้องของสถานะ Object (Invariant) ไม่ให้ยอดเงินผิดพลาดจากการฝากค่าติดลบ",
+        "เพื่อให้สามารถเรียกใช้โดยไม่ต้องสร้าง Object",
+        "เพื่อหลีกเลี่ยงการใช้ private"
+      ],
+      "answer": "B",
+      "explanation": "การตรวจสอบเงื่อนไขในเมธอดเป็นหัวใจสำคัญของ Encapsulation เพื่อป้องกันข้อมูลเสียหาย"
+    },
+    {
+      "legacyQuestionId": 27,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "EASY",
+      "questionText": "คีย์เวิร์ดใดในภาษา Java ที่ใช้สำหรับการสืบทอดคุณสมบัติจาก Superclass ไปยัง Subclass?",
+      "choices": [
+        "inherits",
+        "implements",
+        "extends",
+        "super"
+      ],
+      "answer": "C",
+      "explanation": "คลาสลูกใช้คีย์เวิร์ด extends เพื่อสืบทอดคุณสมบัติและเมธอดจากคลาสแม่"
+    },
+    {
+      "legacyQuestionId": 28,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "EASY",
+      "questionText": "หาก `class Dog extends Animal` ความสัมพันธ์ระหว่าง Dog และ Animal เรียกว่าความสัมพันธ์แบบใด?",
+      "choices": [
+        "No Relationship",
+        "Has-A Relationship",
+        "Part-Of Relationship",
+        "Is-A Relationship"
+      ],
+      "answer": "D",
+      "explanation": "Inheritance แสดงความสัมพันธ์แบบ Is-A (Dog เป็น Animal ชนิดหนึ่ง)"
+    },
+    {
+      "legacyQuestionId": 29,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "EASY",
+      "questionText": "ในภาษา Java หนึ่ง Subclass สามารถสืบทอด (extends) จาก Superclass ได้พร้อมกันกี่คลาส?",
+      "choices": [
+        "1 คลาส",
+        "2 คลาส",
+        "3 คลาส",
+        "ไม่จำกัดจำนวน"
+      ],
+      "answer": "A",
+      "explanation": "Java รองรับ Single Inheritance สำหรับคลาส (extends ได้เพียง 1 คลาสแม่)"
+    },
+    {
+      "legacyQuestionId": 30,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "MEDIUM",
+      "questionText": "คำสั่ง `super()` ภายใน Constructor ของ Subclass มีหน้าที่อะไร?",
+      "choices": [
+        "สร้าง Object ของ Subclass ซ้ำอีกครั้ง",
+        "เรียก Constructor ของ Superclass เพื่อกำหนดค่าเริ่มต้นส่วนที่สืบทอดมา",
+        "ยกเลิกการสืบทอดจากคลาสแม่",
+        "เรียกเมธอด main() ของโปรแกรม"
+      ],
+      "answer": "B",
+      "explanation": "super(...) ใช้เรียก Constructor ของคลาสแม่ และต้องวางไว้เป็นคำสั่งแรกใน Constructor คลาสลูก"
+    },
+    {
+      "legacyQuestionId": 31,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "MEDIUM",
+      "questionText": "Annotation `@Override` ใช้ในกรณีใด?",
+      "choices": [
+        "เมื่อต้องการซ่อนตัวแปรด้วย private",
+        "เมื่อต้องการสร้างเมธอดชื่อซ้ำในคลาสเดียวกันแต่พารามิเตอร์ต่างกัน",
+        "เมื่อ Subclass เขียนเมธอดทับการทำงานของเมธอดที่มีชื่อและพารามิเตอร์ตรงกับ Superclass",
+        "เมื่อต้องการประกาศค่าคงที่ final"
+      ],
+      "answer": "C",
+      "explanation": "@Override ช่วยให้คอมไพเลอร์ตรวจสอบว่า Subclass เขียนทับเมธอดของ Superclass ได้ถูกต้อง"
+    },
+    {
+      "legacyQuestionId": 32,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "MEDIUM",
+      "questionText": "หากคลาสแม่ประกาศเมธอดหรือตัวแปรด้วยคีย์เวิร์ด `final` จะส่งผลต่อการสืบทอดอย่างไร?",
+      "choices": [
+        "ต้องสืบทอดด้วย implements แทน extends",
+        "คลาสลูกจะไม่สามารถสร้าง Object ได้",
+        "ตัวแปรจะกลายเป็น public ทันที",
+        "เมธอดที่ติด final จะไม่สามารถถูก Override ในคลาสลูกได้"
+      ],
+      "answer": "D",
+      "explanation": "final บนเมธอดป้องกันการเขียนทับ (Override) และ final บนคลาสป้องกันการสืบทอด"
+    },
+    {
+      "legacyQuestionId": 33,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "HARD",
+      "questionText": "สมาชิกใดของ Superclass ที่ Subclass ไม่สามารถสืบทอดมาเรียกใช้โดยตรงได้?",
+      "choices": [
+        "สมาชิกที่ประกาศเป็น private",
+        "สมาชิกที่ประกาศเป็น public",
+        "สมาชิกที่ประกาศเป็น protected",
+        "เมธอดที่ไม่ได้ติด final"
+      ],
+      "answer": "A",
+      "explanation": "private เข้าถึงได้เฉพาะในคลาสที่ประกาศเท่านั้น คลาสลูกต้องเข้าถึงผ่านเมธอด public/protected ของแม่"
+    },
+    {
+      "legacyQuestionId": 34,
+      "tagName": "การสืบทอดคุณสมบัติ (Inheritance)",
+      "level": "HARD",
+      "questionText": "ข้อใดคือคลาสแม่สูงสุด (Root Class) ที่ทุกคลาสในภาษา Java สืบทอดมาโดยปริยาย?",
+      "choices": [
+        "java.lang.Class",
+        "java.lang.Object",
+        "java.lang.System",
+        "java.lang.Main"
+      ],
+      "answer": "B",
+      "explanation": "ทุกคลาสใน Java สืบทอดจาก Object โดยอัตโนมัติ (จึงมีเมธอดเช่น toString() และ equals())"
+    },
+    {
+      "legacyQuestionId": 35,
+      "tagName": "พหุรูป (Polymorphism)",
+      "level": "EASY",
+      "questionText": "การเขียนเมธอดชื่อเดียวกันในคลาสเดียวกัน แต่มีจำนวนหรือชนิดของพารามิเตอร์ต่างกัน เรียกว่าอะไร?",
+      "choices": [
+        "Data Hiding",
+        "Method Overriding",
+        "Method Overloading",
+        "Single Inheritance"
+      ],
+      "answer": "C",
+      "explanation": "Method Overloading เป็นรูปแบบหนึ่งของ Compile-time Polymorphism"
+    },
+    {
+      "legacyQuestionId": 36,
+      "tagName": "การนามธรรม (Abstraction)",
+      "level": "EASY",
+      "questionText": "คีย์เวิร์ดใดใช้เมื่อ Class ต้องการนำ Interface ไปใช้งานจริง?",
+      "choices": [
+        "interface",
+        "extends",
+        "abstract",
+        "implements"
+      ],
+      "answer": "D",
+      "explanation": "คลาสใช้คีย์เวิร์ด implements เพื่อผูกสัญญาและเขียนโค้ดตามเมธอดใน Interface"
+    },
+    {
+      "legacyQuestionId": 37,
+      "tagName": "พหุรูป (Polymorphism)",
+      "level": "MEDIUM",
+      "questionText": "จากคำสั่ง `Animal a = new Dog(); a.speak();` โดย Dog ทำการ Override เมธอด speak() ผลลัพธ์จะเป็นอย่างไร?",
+      "choices": [
+        "เรียกเมธอด speak() ของ Dog ตามชนิด Object จริงขณะรัน (Dynamic Binding)",
+        "เรียกเมธอด speak() ของ Animal เสมอ",
+        "เกิด Compile Error ทันที",
+        "เกิด Runtime Exception เพราะชนิดตัวแปรไม่ตรงกัน"
+      ],
+      "answer": "A",
+      "explanation": "Runtime Polymorphism จะเลือกเรียกเมธอดตามชนิดของ Object จริงที่ถูกสร้างด้วย new"
+    },
+    {
+      "legacyQuestionId": 38,
+      "tagName": "การนามธรรม (Abstraction)",
+      "level": "HARD",
+      "questionText": "ความแตกต่างสำคัญระหว่าง Abstract Class และ Interface ในภาษา Java คือข้อใด?",
+      "choices": [
+        "Interface สามารถสร้าง Object ด้วย new ได้โดยตรง",
+        "หนึ่งคลาสสามารถ implements ได้หลาย Interface แต่ extends Abstract Class ได้เพียง 1 คลาส",
+        "Abstract Class ห้ามมีตัวแปร",
+        "Interface ใช้ได้เฉพาะกับคลาสที่อยู่ใน Package เดียวกัน"
+      ],
+      "answer": "B",
+      "explanation": "Interface รองรับ Multiple Implementation ทำให้ระบบมีความยืดหยุ่นสูง"
+    },
+    {
+      "legacyQuestionId": 39,
+      "tagName": "หลักการสำคัญของ OOP",
+      "level": "HARD",
+      "questionText": "หลักการ Abstraction ช่วยลดความซับซ้อนในการพัฒนาซอฟต์แวร์อย่างไร?",
+      "choices": [
+        "เปลี่ยนตัวแปรทุกตัวให้เป็น public เพื่อความรวดเร็ว",
+        "บังคับให้โค้ดทั้งหมดอยู่ในเมธอด main() เดียว",
+        "ซ่อนรายละเอียดการทำงานภายในที่ซับซ้อน และเปิดเผยเฉพาะส่วนติดต่อ (Interface) ที่จำเป็นต่อการใช้งาน",
+        "ตัดการใช้เมธอดออกจากคลาสทั้งหมด"
+      ],
+      "answer": "C",
+      "explanation": "Abstraction ช่วยให้ผู้เรียกใช้งานสนใจเฉพาะ 'สิ่งที่ทำได้' โดยไม่ต้องรู้รายละเอียดการทำงานเบื้องหลัง"
+    },
+    {
+      "legacyQuestionId": 40,
+      "tagName": "พหุรูป (Polymorphism)",
+      "level": "MEDIUM",
+      "questionText": "เหตุใดการใช้ Reference Type เป็น Interface หรือ Superclass (เช่น `List<String> list = new ArrayList<>();`) จึงเป็นที่นิยมใน OOP?",
+      "choices": [
+        "เพราะภาษา Java บังคับให้ใช้ ArrayList ไม่ได้โดยตรง",
+        "ทำให้โปรแกรมใช้หน่วยความจำน้อยลงเหลือ 0 ไบต์",
+        "เพื่อป้องกันไม่ให้คลาสอื่นสร้าง Object ได้",
+        "ช่วยให้สลับเปลี่ยน Implementation ได้ง่ายโดยไม่ต้องแก้โค้ดส่วนที่เรียกใช้งาน (Loose Coupling)"
+      ],
+      "answer": "D",
+      "explanation": "การอ้างอิงผ่าน Interface/Superclass ช่วยลดการผูกมัดกับคลาสเฉพาะเจาะจง"
+    }
+  ]
+}

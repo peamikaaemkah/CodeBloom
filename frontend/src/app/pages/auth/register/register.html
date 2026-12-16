@@ -1,0 +1,97 @@
+<!-- ═══ REGISTER CARD (Modal content) ═══ -->
+<div class="w-full max-w-md mx-auto">
+  <div class="ax-card modal-card-animate">
+    <button (click)="close.emit()" type="button" class="ax-close" aria-label="ปิด">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="ax-brand">
+      <span class="ax-mark"><i class="fa-solid fa-cube"></i></span>
+      <span>OOP<b>Adaptive</b></span>
+    </div>
+
+    <h2 class="ax-title">สมัครสมาชิก</h2>
+    <p class="ax-sub">สร้างบัญชีผู้เรียน แล้วเริ่มจากแบบทดสอบก่อนเรียน</p>
+
+    <form class="ax-form" (ngSubmit)="handleRegister()" novalidate>
+      <div>
+        <label class="ax-label" for="rg-name">ชื่อ-นามสกุล</label>
+        <div class="ax-field">
+          <i class="fa-regular fa-id-card ax-ic"></i>
+          <input id="rg-name" type="text" autocomplete="name" maxlength="100" placeholder="เช่น สมชาย ใจดี"
+                 [(ngModel)]="fullName" name="fullName" class="ax-input">
+        </div>
+      </div>
+
+      <div>
+        <label class="ax-label" for="rg-user">ชื่อผู้ใช้</label>
+        <div class="ax-field">
+          <i class="fa-solid fa-at ax-ic"></i>
+          <input id="rg-user" type="text" autocomplete="username" maxlength="100" placeholder="เช่น student01"
+                 [(ngModel)]="username" name="username" (ngModelChange)="username = $event.toLowerCase()"
+                 class="ax-input" [class.bad]="username && !usernameOk()">
+        </div>
+        <p class="ax-hint" [class.err]="username && !usernameOk()">ภาษาอังกฤษตัวเล็ก ตัวเลข และ . _ - อย่างน้อย 3 ตัว ใช้สำหรับเข้าสู่ระบบ</p>
+      </div>
+
+      <div>
+        <label class="ax-label" for="rg-mail">อีเมล <span class="opt">(ไม่บังคับ)</span></label>
+        <div class="ax-field">
+          <i class="fa-regular fa-envelope ax-ic"></i>
+          <input id="rg-mail" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com"
+                 [(ngModel)]="email" name="email" class="ax-input" [class.bad]="email && !emailOk()">
+        </div>
+        <p *ngIf="email && !emailOk()" class="ax-hint err">รูปแบบอีเมลไม่ถูกต้อง</p>
+      </div>
+
+      <div>
+        <label class="ax-label" for="rg-pw">รหัสผ่าน</label>
+        <div class="ax-field">
+          <i class="fa-solid fa-lock ax-ic"></i>
+          <input id="rg-pw" [type]="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"
+                 [(ngModel)]="password" name="password" (ngModelChange)="checkPasswordStrength($event)" class="ax-input has-eye">
+          <button type="button" class="ax-eye" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'">
+            <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+          </button>
+        </div>
+        <div class="ax-strength">
+          <i *ngFor="let n of [1,2,3,4]" [style.background]="passwordScore >= n ? strengthColor : null"></i>
+        </div>
+        <p class="ax-hint" [style.color]="password ? strengthColor : null">{{ password ? strengthLabel : 'อย่างน้อย 8 ตัวอักษร ผสมตัวพิมพ์ใหญ่ ตัวเลข หรือสัญลักษณ์จะปลอดภัยขึ้น' }}</p>
+      </div>
+
+      <div>
+        <label class="ax-label" for="rg-pw2">ยืนยันรหัสผ่าน</label>
+        <div class="ax-field">
+          <i class="fa-solid fa-lock ax-ic"></i>
+          <input id="rg-pw2" [type]="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง"
+                 [(ngModel)]="confirmPassword" name="confirmPassword" class="ax-input" [class.bad]="confirmPassword && confirmPassword !== password">
+        </div>
+        <p *ngIf="confirmPassword && confirmPassword !== password" class="ax-hint err">รหัสผ่านไม่ตรงกัน</p>
+      </div>
+
+      <button type="submit" [disabled]="loading" class="ax-submit">
+        <ng-container *ngIf="!loading">สมัครสมาชิก <i class="fa-solid fa-arrow-right"></i></ng-container>
+        <ng-container *ngIf="loading"><i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้างบัญชี...</ng-container>
+      </button>
+    </form>
+
+    <p class="ax-switch">
+      มีบัญชีอยู่แล้ว?
+      <a (click)="switchToLogin.emit()">เข้าสู่ระบบ</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="fixed bottom-6 right-6 z-[200] toast-container" [class.show]="toastVisible">
+  <div class="ax-toast">
+    <span class="ax-toast-ic" [ngClass]="toastType">
+      <i [ngClass]="toastType === 'success' ? 'fa-solid fa-circle-check' : toastType === 'error' ? 'fa-solid fa-circle-xmark' : 'fa-solid fa-circle-info'"></i>
+    </span>
+    <div>
+      <p class="t">{{ toastTitle }}</p>
+      <p class="m">{{ toastMessage }}</p>
+    </div>
+  </div>
+</div>

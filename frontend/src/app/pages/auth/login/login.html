@@ -1,0 +1,67 @@
+<!-- ═══ LOGIN CARD (Modal content) ═══ -->
+<div class="w-full max-w-md mx-auto">
+  <div class="ax-card modal-card-animate">
+    <button (click)="close.emit()" type="button" class="ax-close" aria-label="ปิด">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="ax-brand">
+      <span class="ax-mark"><i class="fa-solid fa-cube"></i></span>
+      <span>OOP<b>Adaptive</b></span>
+    </div>
+
+    <h2 class="ax-title">เข้าสู่ระบบ</h2>
+    <p class="ax-sub">เข้าสู่ระบบเพื่อเรียนต่อจากจุดที่ค้างไว้</p>
+
+    <form class="ax-form" (ngSubmit)="handleLogin()" novalidate>
+      <div>
+        <label class="ax-label" for="lg-id">ชื่อผู้ใช้หรืออีเมล</label>
+        <div class="ax-field">
+          <i class="fa-regular fa-user ax-ic"></i>
+          <input id="lg-id" type="text" autocomplete="username" placeholder="เช่น student01 หรือ name@example.com"
+                 [(ngModel)]="username" name="username" class="ax-input">
+        </div>
+      </div>
+
+      <div>
+        <label class="ax-label" for="lg-pw">รหัสผ่าน</label>
+        <div class="ax-field">
+          <i class="fa-solid fa-lock ax-ic"></i>
+          <input id="lg-pw" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="กรอกรหัสผ่าน"
+                 [(ngModel)]="password" name="password" class="ax-input has-eye">
+          <button type="button" class="ax-eye" (click)="showPassword = !showPassword" [attr.aria-label]="showPassword ? 'ซ่อนรหัสผ่าน' : 'แสดงรหัสผ่าน'">
+            <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      <label class="ax-check">
+        <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+        <span>จดจำการเข้าสู่ระบบ</span>
+      </label>
+
+      <button type="submit" [disabled]="loading" class="ax-submit">
+        <ng-container *ngIf="!loading">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></ng-container>
+        <ng-container *ngIf="loading"><i class="fa-solid fa-spinner fa-spin"></i> กำลังเข้าสู่ระบบ...</ng-container>
+      </button>
+    </form>
+
+    <p class="ax-switch">
+      ยังไม่มีบัญชี?
+      <a (click)="switchToRegister.emit()">สมัครสมาชิก</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="fixed bottom-6 right-6 z-[200] toast-container" [class.show]="toastVisible">
+  <div class="ax-toast">
+    <span class="ax-toast-ic" [ngClass]="toastType">
+      <i [ngClass]="toastType === 'success' ? 'fa-solid fa-circle-check' : toastType === 'error' ? 'fa-solid fa-circle-xmark' : 'fa-solid fa-circle-info'"></i>
+    </span>
+    <div>
+      <p class="t">{{ toastTitle }}</p>
+      <p class="m">{{ toastMessage }}</p>
+    </div>
+  </div>
+</div>

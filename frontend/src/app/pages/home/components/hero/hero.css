@@ -1,0 +1,73 @@
+/* src/app/pages/home/components/hero/hero.css */
+.float-anim {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-anim-delay {
+  animation: float 6s ease-in-out 1s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.progress-bar-anim {
+  animation: fillBar 1.2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fillBar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.hero-visual-container {
+  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+@media (max-w: 768px) {
+  .hero-visual-container {
+    transform: scale(0.85);
+    transform-origin: center top;
+    margin-bottom: -60px;
+  }
+}
+
+@media (max-w: 576px) {
+  .hero-visual-container {
+    transform: scale(0.7);
+    transform-origin: center top;
+    margin-bottom: -140px;
+  }
+}
+
+@media (max-w: 420px) {
+  .hero-visual-container {
+    transform: scale(0.55);
+    transform-origin: center top;
+    margin-bottom: -190px;
+  }
+}
+
+/* ── Design v5 hero ── */
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(239,246,255,.9); border: 1px solid #DBEAFE; color: #2563EB; font-size: 12.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.hero-title { font-family: var(--font-head); font-weight: 800; letter-spacing: -.03em; color: #0F172A; font-size: clamp(40px, 5.4vw, 66px); line-height: 1.12; }
+.hero-title .t-blue { color: #2563EB; }
+.hero-title .t-yel { color: #EAB308; }
+.hero-lead { font-size: 17px; line-height: 1.8; color: #475569; }
+.hero-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 10px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; transition: transform .2s cubic-bezier(.16,1,.3,1), background .2s, border-color .2s, color .2s; }
+.hero-btn.primary { background: #2563EB; color: #fff; border: 1px solid #2563EB; box-shadow: 0 10px 24px -6px rgba(37,99,235,.35); }
+.hero-btn.primary:hover { background: #1D4ED8; transform: scale(1.03); }
+.hero-btn.ghost { background: rgba(255,255,255,.85); color: #334155; border: 1px solid #CBD5E1; }
+.hero-btn.ghost:hover { border-color: #2563EB; color: #2563EB; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13.5px; color: #64748B; }
+.hero-meta i { color: #2563EB; margin-right: 6px; }
+.hero-code { font-family: var(--font-code); font-size: 14px; line-height: 1.8; margin: 0; }
+/* Bootstrap's .text-center is !important, so the column alignment is set here */
+.hero-left { text-align: center; }
+.hero-lead { max-width: 36rem; }
+@media (min-width: 1024px) { .hero-left { text-align: left; } }
+.hero-lead { margin-left: auto; margin-right: auto; }
+@media (min-width: 1024px) { .hero-lead { margin-left: 0; margin-right: 0; } }

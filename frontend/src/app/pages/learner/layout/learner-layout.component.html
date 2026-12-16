@@ -1,0 +1,72 @@
+<div class="cb-learner-shell d-flex flex-column">
+  <!-- Glass navbar (Design v5) -->
+  <header class="v5-nav">
+    <div class="v5-nav-in">
+      <a routerLink="/app/dashboard" class="v5-logo">
+        <span class="mark"><i class="fa-solid fa-cube"></i></span>
+        <span class="word">OOP<b>Adaptive</b></span>
+      </a>
+
+      <nav class="v5-menu">
+        <a routerLink="/app/dashboard" routerLinkActive="active"><i class="fa-solid fa-house"></i>แดชบอร์ด</a>
+        <a *ngIf="!pretestDone()" routerLink="/app/pretest" routerLinkActive="active"><i class="fa-regular fa-clipboard"></i>แบบทดสอบก่อนเรียน</a>
+        <a routerLink="/app/learning-path" routerLinkActive="active"><i class="fa-solid fa-route"></i>เส้นทางการเรียนรู้</a>
+        <a routerLink="/app/question-bank" routerLinkActive="active"><i class="fa-solid fa-code"></i>คลังโจทย์</a>
+        <a routerLink="/app/lessons" routerLinkActive="active"><i class="fa-solid fa-folder-open"></i>คลังเนื้อหา</a>
+      </nav>
+
+      <!-- User dropdown -->
+      <div class="position-relative">
+        <button (click)="dropdownOpen = !dropdownOpen" class="v5-user" type="button">
+          <span class="cb-avatar">{{ getInitial() }}</span>
+          <span class="d-none d-sm-inline">{{ getDisplayName() }}</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+
+        <ul *ngIf="dropdownOpen"
+            class="dropdown-menu dropdown-menu-end show p-2 mt-2"
+            style="min-width: 240px; right: 0; left: auto; position: absolute;">
+          <li *ngIf="!pretestDone()">
+            <a class="dropdown-item py-2" routerLink="/app/pretest" (click)="dropdownOpen = false">
+              <i class="fa-regular fa-clipboard me-2 text-primary"></i>ทำแบบทดสอบ Pre-test
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item py-2" routerLink="/app/knowledge" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-brain me-2 text-primary"></i>ระดับความรู้รายหัวข้อ
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item py-2" routerLink="/app/profile" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-user me-2 text-muted"></i>โปรไฟล์และทักษะ OOP
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item py-2" routerLink="/home" (click)="dropdownOpen = false">
+              <i class="fa-solid fa-house me-2 text-muted"></i>กลับหน้าหลัก
+            </a>
+          </li>
+          <li><hr class="dropdown-divider my-1"></li>
+          <li>
+            <button (click)="auth.logout()" class="dropdown-item py-2 text-danger">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>ออกจากระบบ
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mobile sub-navigation -->
+    <div class="v5-menu-mobile">
+      <a routerLink="/app/dashboard" routerLinkActive="active">แดชบอร์ด</a>
+      <a *ngIf="!pretestDone()" routerLink="/app/pretest" routerLinkActive="active">แบบทดสอบก่อนเรียน</a>
+      <a routerLink="/app/learning-path" routerLinkActive="active">เส้นทางการเรียนรู้</a>
+      <a routerLink="/app/question-bank" routerLinkActive="active">คลังโจทย์</a>
+      <a routerLink="/app/lessons" routerLinkActive="active">คลังเนื้อหา</a>
+    </div>
+  </header>
+
+  <main class="v5-main flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>

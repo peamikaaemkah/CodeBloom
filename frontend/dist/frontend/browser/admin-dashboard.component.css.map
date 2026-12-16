@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/admin/dashboard/admin-dashboard.component.css"],
+  "sourcesContent": ["/* Shared styles in global src/theme-v5.css (Design v5) */\n.icon-sky { background-color: #DBEAFE; color: #1D4ED8; }\n"],
+  "mappings": ";AACA,CAAC;AAAW,oBAAkB;AAAS,SAAO;AAAS;",
+  "names": []
+}

@@ -1,0 +1,74 @@
+<div class="container-fluid px-0">
+  <div class="v5-ph">
+    <h1>ระดับความรู้รายหัวข้อ</h1>
+    <p>คำนวณจากประวัติการตอบคำถามจริง: (จำนวนครั้งที่ตอบถูก / จำนวนครั้งที่ตอบทั้งหมด) × 100</p>
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-5"><div class="spinner-border"></div></div>
+
+  <div class="row g-4" *ngIf="!loading()">
+    <div class="col-lg-7">
+      <div class="cb-card overflow-hidden">
+        <div class="v5-card-head">ตารางระดับความรู้แต่ละหัวข้อ (Knowledge Tags)</div>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>หัวข้อ (Knowledge Tag)</th>
+                <th>สถิติตอบถูก</th>
+                <th>ระดับความรู้</th>
+                <th>การประเมิน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let k of knowledge()">
+                <td>
+                  <div class="fw-bold">{{ k.tag_name }}</div>
+                  <div class="small text-muted">{{ k.description }}</div>
+                </td>
+                <td>{{ k.correct_attempts }} / {{ k.total_attempts }}</td>
+                <td style="min-width:140px;">
+                  <span *ngIf="k.knowledge_level !== null" class="fw-bold">{{ k.knowledge_level }}%</span>
+                  <span *ngIf="k.knowledge_level === null" class="text-muted small">ไม่มีข้อมูล</span>
+                  <div class="v5-bar thin mt-1" [ngClass]="k.knowledge_level === null ? 'gray' : (k.knowledge_level >= 50 ? 'ok' : 'am')"><i [style.width.%]="k.knowledge_level || 0"></i></div>
+                </td>
+                <td>
+                  <span class="pretest-pill"
+                    [ngClass]="{
+                      'pill-gray': k.knowledge_level === null,
+                      'pill-green': k.knowledge_level !== null && k.knowledge_level >= 50,
+                      'pill-red': k.knowledge_level !== null && k.knowledge_level < 50
+                    }">
+                    {{ k.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="cb-card overflow-hidden">
+        <div class="v5-card-head">
+          <i class="fa-solid fa-rotate text-primary me-2"></i>คำแนะนำการทบทวนเนื้อหา (&lt; 50%)
+        </div>
+        <div class="card-body">
+          <div *ngIf="recommendations().length === 0" class="text-muted small">
+            ยังไม่มีหัวข้อที่ต่ำกว่าเกณฑ์ 50% ในขณะนี้
+          </div>
+          <div *ngFor="let rec of recommendations()" class="dash-rec mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-dark">ลำดับที่ {{ rec.priority_rank }}: {{ rec.tag_name }} <span class="pretest-pill pill-amber ms-1">{{ rec.knowledge_level }}%</span></span>
+              <a *ngIf="rec.lesson_id" [routerLink]="['/app/lessons', rec.lesson_id]" class="btn btn-primary btn-sm">
+                ไปที่บทเรียน
+              </a>
+            </div>
+            <p class="small text-muted mb-0">{{ rec.reason }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
